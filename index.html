@@ -11,67 +11,69 @@
 <style>
   :root {
     --bg-app: #0c0e14;
-    --bg-sidebar: rgba(18, 21, 30, 0.72);
-    --bg-card: rgba(25, 29, 41, 0.62);
-    --bg-card-strong: rgba(28, 33, 47, 0.86);
-    --bg-card-alt: rgba(255, 255, 255, 0.04);
-    --bg-input: rgba(16, 19, 28, 0.76);
-    --border: rgba(255, 255, 255, 0.10);
-    --border-subtle: rgba(255, 255, 255, 0.06);
+    --bg-sidebar: rgba(18, 21, 30, 0.84);
+    --bg-card: #151924;
+    --bg-card-strong: #1b202e;
+    --bg-card-alt: rgba(255, 255, 255, 0.035);
+    --bg-input: #10131c;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-subtle: rgba(255, 255, 255, 0.055);
     --border-glow: rgba(246, 166, 126, 0.36);
-    --text-main: #f4f6fa;
-    --text-muted: #9aa4b6;
-    --text-dim: #697489;
+    --text-main: #f3f5f9;
+    --text-muted: #98a2b3;
+    --text-dim: #667085;
     --accent: #f6a67e;
-    --accent-soft: rgba(246, 166, 126, 0.14);
+    --accent-solid: #e57a44;
+    --accent-soft: rgba(246, 166, 126, 0.13);
     --blue: #7cb8f7;
-    --blue-soft: rgba(124, 184, 247, 0.14);
+    --blue-soft: rgba(124, 184, 247, 0.12);
     --green: #6ee0b8;
-    --green-soft: rgba(110, 224, 184, 0.14);
+    --green-soft: rgba(110, 224, 184, 0.12);
     --amber: #f7d07a;
-    --amber-soft: rgba(247, 208, 122, 0.15);
-    --red: #f48fb1;
-    --red-soft: rgba(244, 143, 177, 0.15);
+    --amber-soft: rgba(247, 208, 122, 0.13);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.13);
     --purple: #b8a1f8;
-    --purple-soft: rgba(184, 161, 248, 0.15);
-    --glass-blur: blur(22px) saturate(145%);
-    --shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.11), 0 14px 36px rgba(0, 0, 0, 0.42);
-    --shadow-sm: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.24);
-    --radius: 20px;
-    --radius-sm: 12px;
-    --sidebar-w: 232px;
+    --purple-soft: rgba(184, 161, 248, 0.13);
+    --glass-blur: blur(16px) saturate(140%);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --sidebar-w: 224px;
     --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
   }
 
   [data-theme="light"] {
-    --bg-app: #eceef4;
-    --bg-sidebar: rgba(255, 255, 255, 0.76);
-    --bg-card: rgba(255, 255, 255, 0.76);
-    --bg-card-strong: rgba(255, 255, 255, 0.92);
-    --bg-card-alt: rgba(15, 23, 42, 0.032);
-    --bg-input: rgba(255, 255, 255, 0.90);
-    --border: rgba(15, 23, 42, 0.09);
-    --border-subtle: rgba(15, 23, 42, 0.055);
+    --bg-app: #f3f4f8;
+    --bg-sidebar: rgba(255, 255, 255, 0.86);
+    --bg-card: #ffffff;
+    --bg-card-strong: #ffffff;
+    --bg-card-alt: #f8fafc;
+    --bg-input: #f8fafc;
+    --border: rgba(15, 23, 42, 0.085);
+    --border-subtle: rgba(15, 23, 42, 0.05);
     --border-glow: rgba(217, 119, 6, 0.30);
-    --text-main: #111827;
-    --text-muted: #4b5563;
-    --text-dim: #8490a3;
-    --accent: #d97746;
-    --accent-soft: rgba(217, 119, 70, 0.13);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #94a3b8;
+    --accent: #d96b34;
+    --accent-solid: #d96b34;
+    --accent-soft: rgba(217, 107, 52, 0.10);
     --blue: #2563eb;
-    --blue-soft: rgba(37, 99, 235, 0.11);
+    --blue-soft: rgba(37, 99, 235, 0.08);
     --green: #15803d;
-    --green-soft: rgba(21, 128, 61, 0.12);
+    --green-soft: rgba(21, 128, 61, 0.09);
     --amber: #b45309;
-    --amber-soft: rgba(180, 83, 9, 0.12);
+    --amber-soft: rgba(180, 83, 9, 0.09);
     --red: #dc2626;
-    --red-soft: rgba(220, 38, 38, 0.11);
+    --red-soft: rgba(220, 38, 38, 0.08);
     --purple: #7c3aed;
-    --purple-soft: rgba(124, 58, 237, 0.11);
-    --glass-blur: blur(22px) saturate(140%);
-    --shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.88), 0 10px 28px rgba(15, 23, 42, 0.06);
-    --shadow-sm: inset 0 1px 0 0 rgba(255, 255, 255, 0.75), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --purple-soft: rgba(124, 58, 237, 0.09);
+    --glass-blur: blur(16px) saturate(140%);
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.04);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,29 +87,10 @@
     font-size: 13.5px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.25s, color 0.25s;
-    position: relative;
+    transition: background-color 0.2s, color 0.2s;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(ellipse 58% 48% at 12% 20%, rgba(246, 166, 126, 0.15) 0%, rgba(217, 138, 86, 0.04) 50%, transparent 78%),
-      radial-gradient(ellipse 54% 50% at 88% 16%, rgba(124, 184, 247, 0.12) 0%, transparent 72%),
-      radial-gradient(ellipse 50% 45% at 65% 88%, rgba(184, 161, 248, 0.10) 0%, transparent 74%);
-  }
-  [data-theme="light"] body::before {
-    background-image:
-      radial-gradient(ellipse 60% 50% at 14% 18%, rgba(246, 166, 126, 0.24) 0%, transparent 72%),
-      radial-gradient(ellipse 54% 50% at 86% 18%, rgba(124, 184, 247, 0.20) 0%, transparent 72%),
-      radial-gradient(ellipse 52% 46% at 65% 88%, rgba(184, 161, 248, 0.16) 0%, transparent 74%);
-  }
-
-  /* SIDEBAR (PM OS Architecture) */
+  /* SIDEBAR */
   .sidebar {
     width: var(--sidebar-w);
     background: var(--bg-sidebar);
@@ -119,117 +102,136 @@
     position: fixed;
     top: 0; left: 0; bottom: 0;
     z-index: 40;
-    padding: 16px 11px;
+    padding: 14px 10px;
     overflow-y: auto;
     overflow-x: hidden;
-    transition: width 0.22s ease;
+    transition: width 0.2s ease;
   }
-  body.rail-collapsed { --sidebar-w: 72px; }
+  body.rail-collapsed { --sidebar-w: 68px; }
   body.rail-collapsed .brand-sub,
   body.rail-collapsed .brand-badge,
   body.rail-collapsed .nav-group-label,
   body.rail-collapsed .nav-label,
   body.rail-collapsed .nav-pill,
   body.rail-collapsed .sidebar-footer { display: none; }
-  body.rail-collapsed .brand-box { padding: 4px 0 12px; display: flex; justify-content: center; }
+  body.rail-collapsed .brand-box { padding: 4px 0 12px; justify-content: center; }
   body.rail-collapsed .brand-title span:first-child { display: none; }
-  body.rail-collapsed .nav-item { justify-content: center; padding: 11px 0; }
+  body.rail-collapsed .nav-item { justify-content: center; padding: 10px 0; }
   body.rail-collapsed .nav-item .nav-left { gap: 0; }
 
   .brand-box {
-    padding: 4px 8px 14px;
+    padding: 2px 6px 12px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
   }
-  .brand-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .brand-title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
   .brand-badge {
-    background: linear-gradient(135deg, rgba(246, 166, 126, 0.24), rgba(184, 161, 248, 0.22));
-    border: 1px solid rgba(246, 166, 126, 0.38);
+    background: var(--accent-soft);
+    border: 1px solid var(--border-glow);
     color: var(--accent);
-    font-size: 10px; padding: 1.5px 7px; border-radius: 99px; font-weight: 600;
+    font-size: 10px; padding: 1px 6px; border-radius: 99px; font-weight: 700;
   }
-  .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; }
   .rail-toggle {
-    background: rgba(255, 255, 255, 0.05);
+    background: transparent;
     border: 1px solid var(--border);
     color: var(--text-muted);
-    width: 26px; height: 26px; border-radius: 8px;
+    width: 26px; height: 26px; border-radius: 7px;
     display: inline-flex; align-items: center; justify-content: center;
     cursor: pointer; flex-shrink: 0; transition: all 0.15s;
   }
-  [data-theme="light"] .rail-toggle { background: rgba(15, 23, 42, 0.04); }
   .rail-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
   .nav-group-label {
-    font-size: 10px; font-weight: 600; text-transform: uppercase;
-    color: var(--text-dim); letter-spacing: 0.06em; padding: 10px 10px 4px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    color: var(--text-dim); letter-spacing: 0.06em; padding: 10px 8px 4px;
     white-space: nowrap;
   }
   .nav-item {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 10px; border-radius: var(--radius-sm); font-size: 13px;
+    padding: 8px 9px; border-radius: var(--radius-sm); font-size: 13px;
     color: var(--text-muted); cursor: pointer; font-weight: 500;
-    margin-bottom: 3px; transition: all 0.16s ease; user-select: none;
+    margin-bottom: 2px; transition: all 0.15s ease; user-select: none;
     border: 1px solid transparent;
     white-space: nowrap;
   }
-  .nav-item:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--border-subtle); color: var(--text-main); }
-  [data-theme="light"] .nav-item:hover { background: rgba(15, 23, 42, 0.04); }
+  .nav-item:hover { background: var(--bg-card-alt); color: var(--text-main); }
   .nav-item.active {
-    background: linear-gradient(135deg, rgba(246, 166, 126, 0.22), rgba(124, 184, 247, 0.14));
-    border-color: rgba(246, 166, 126, 0.40);
-    color: var(--text-main);
+    background: var(--accent-soft);
+    border-color: rgba(217, 107, 52, 0.28);
+    color: var(--accent);
     font-weight: 600;
   }
-  .nav-item .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .nav-ico { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; stroke-width: 1.85; }
-  .nav-item.active .nav-ico { color: var(--accent); opacity: 1; }
+  .nav-item .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-ico { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; stroke-width: 1.9; }
+  .nav-item.active .nav-ico { opacity: 1; }
   .nav-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .nav-pill {
     font-size: 10.5px; font-family: var(--mono); padding: 1px 6px;
-    border-radius: 99px; background: rgba(255, 255, 255, 0.06);
+    border-radius: 99px; background: var(--bg-card-alt);
     border: 1px solid var(--border-subtle); color: inherit;
     flex-shrink: 0; margin-left: 6px;
   }
-  [data-theme="light"] .nav-pill { background: rgba(15, 23, 42, 0.055); }
-  .nav-item.active .nav-pill { background: rgba(246, 166, 126, 0.22); border-color: rgba(246, 166, 126, 0.40); color: var(--accent); }
+  .nav-item.active .nav-pill { background: var(--bg-card); border-color: rgba(217, 107, 52, 0.32); }
 
   .sidebar-footer {
-    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
     font-size: 11px; color: var(--text-muted);
   }
-  .db-status-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
-  .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; box-shadow: 0 0 8px currentColor; }
+  .db-status-row { display: flex; justify-content: space-between; margin-bottom: 4px; gap: 6px; }
+  .db-status-row span:last-child { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
-  /* MAIN LAYOUT & TOPBAR */
-  .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-width: 0; transition: margin-left 0.22s ease; }
+  /* MAIN & TOPBAR */
+  .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-width: 0; transition: margin-left 0.2s ease; }
   .topbar {
     position: sticky; top: 0; z-index: 30;
-    background: rgba(12, 14, 20, 0.74);
+    background: var(--bg-sidebar);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--border);
-    padding: 10px 22px;
+    padding: 9px 20px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 56px;
+    min-height: 52px;
   }
-  [data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.76); }
-  .page-heading { min-width: 0; flex-shrink: 1; }
-  .page-heading h1 { font-size: 15.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .page-heading p { font-size: 11px; color: var(--text-muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .controls-bar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex-shrink: 0; }
+  .page-heading { min-width: 0; flex: 1; }
+  .page-heading h1 { font-size: 15px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .page-heading p { font-size: 11.5px; color: var(--text-muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .controls-bar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
+  /* MOBILE / COMPACT WINDOW TAB BAR (when <= 860px, e.g. split screen with Zalo) */
+  .mobile-tabs {
+    display: none;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 12px;
+    gap: 6px;
+    overflow-x: auto;
+    position: sticky;
+    top: 52px;
+    z-index: 25;
+  }
+  .mobile-tab-btn {
+    padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-card-alt); color: var(--text-muted);
+    cursor: pointer; white-space: nowrap;
+  }
+  .mobile-tab-btn.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+
+  /* FORM CONTROLS */
   select, input[type="text"], input[type="number"] {
     background: var(--bg-input);
     color: var(--text-main);
     border: 1px solid var(--border);
     border-radius: 9px;
     padding: 5px 10px; font-size: 12.5px; font-family: var(--font);
-    height: 32px;
+    height: 34px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
@@ -237,12 +239,12 @@
 
   textarea {
     width: 100%;
-    min-height: 148px;
-    padding: 12px 14px;
+    min-height: 195px;
+    padding: 11px 13px;
     border: 1px solid var(--border);
     border-radius: 12px;
     font-family: var(--mono);
-    font-size: 12.8px;
+    font-size: 12.5px;
     color: var(--text-main);
     background: var(--bg-input);
     resize: vertical;
@@ -253,170 +255,189 @@
   textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
   .btn {
-    background: rgba(255, 255, 255, 0.055);
+    background: var(--bg-card);
     color: var(--text-main);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
     border-radius: 9px;
-    padding: 5px 11px; font-size: 12px; font-weight: 600;
-    height: 32px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px; font-size: 12.5px; font-weight: 600;
+    height: 34px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     transition: all 0.15s; white-space: nowrap; user-select: none;
   }
-  [data-theme="light"] .btn { background: rgba(255, 255, 255, 0.86); box-shadow: inset 0 1px 0 0 #fff, 0 2px 6px rgba(15,23,42,0.04); }
-  .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-0.5px); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn-primary {
-    background: linear-gradient(135deg, rgba(246, 166, 126, 0.28), rgba(232, 141, 99, 0.22));
-    color: var(--accent);
-    border-color: rgba(246, 166, 126, 0.48);
+    background: var(--accent-solid);
+    color: #ffffff;
+    border-color: var(--accent-solid);
+    box-shadow: 0 2px 8px rgba(217, 107, 52, 0.25);
   }
-  .btn-primary:hover { background: rgba(246, 166, 126, 0.36); color: var(--text-main); }
+  .btn-primary:hover { filter: brightness(1.06); color: #ffffff; }
   .btn-blue {
-    background: linear-gradient(135deg, rgba(124, 184, 247, 0.24), rgba(99, 149, 232, 0.18));
+    background: var(--blue-soft);
     color: var(--blue);
-    border-color: rgba(124, 184, 247, 0.42);
+    border-color: rgba(37, 99, 235, 0.28);
   }
   .btn-green {
-    background: linear-gradient(135deg, rgba(110, 224, 184, 0.24), rgba(21, 128, 61, 0.16));
+    background: var(--green-soft);
     color: var(--green);
-    border-color: rgba(110, 224, 184, 0.45);
+    border-color: rgba(21, 128, 61, 0.28);
   }
-  .btn-danger { color: var(--red); border-color: rgba(220, 38, 38, 0.32); }
-  .btn-xs { height: 26px; padding: 2px 8px; font-size: 11.5px; border-radius: 7px; }
+  .btn-danger { color: var(--red); border-color: rgba(220, 38, 38, 0.28); }
+  .btn-xs { height: 27px; padding: 2px 9px; font-size: 11.5px; border-radius: 7px; }
 
-  .content { padding: 20px 22px 48px; max-width: 1680px; width: 100%; }
+  .content { padding: 18px 20px 48px; max-width: 1640px; width: 100%; }
 
-  /* STRICT ROW-SYNCHRONIZED GRIDS & CARDS */
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
-  .spec-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 14px; }
-  @media (max-width: 1280px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .spec-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 820px) { .sidebar { display: none; } .main { margin-left: 0; } .grid-2, .grid-4 { grid-template-columns: 1fr; } .spec-grid { grid-template-columns: repeat(2, 1fr); } }
+  /* SPLIT WORKSPACE FOR CHECKER (VIEW 1) */
+  .checker-workspace {
+    display: grid;
+    grid-template-columns: 370px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .checker-left {
+    position: sticky;
+    top: 68px;
+  }
+  .checker-right {
+    min-width: 0;
+  }
+
+  /* GRIDS & CARDS */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 1180px) {
+    .checker-workspace { grid-template-columns: 320px minmax(0, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .checker-workspace { grid-template-columns: 1fr; }
+    .checker-left { position: static; }
+    textarea { min-height: 130px; }
+  }
+  @media (max-width: 860px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .mobile-tabs { display: flex; }
+    .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  }
 
   .card {
     display: flex;
     flex-direction: column;
     background: var(--bg-card);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px 20px;
+    padding: 16px 18px;
     box-shadow: var(--shadow);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     min-width: 0;
   }
   .grid-4 > .card, .grid-2 > .card { margin-bottom: 0; }
 
   .grid-4 > .card > .card-header {
-    flex-wrap: nowrap;
-    min-height: 26px;
-    height: 26px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    flex-wrap: nowrap; min-height: 24px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
   .grid-4 .card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .grid-4 > .card > .kpi-val {
-    min-height: 34px;
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    margin: 0 0 6px 0;
-    font-size: 23px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-height: 32px; display: flex; align-items: baseline; gap: 6px;
+    margin: 0 0 6px 0; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
   }
   .grid-4 > .card > .kpi-meta {
-    margin-top: auto;
-    min-height: 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    gap: 8px;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    padding-top: 9px;
-    border-top: 1px solid var(--border-subtle);
+    margin-top: auto; min-height: 26px; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-muted);
+    padding-top: 8px; border-top: 1px solid var(--border-subtle);
   }
 
   .card-header {
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 12px; gap: 10px; flex-wrap: wrap;
   }
-  .card-title { font-weight: 700; font-size: 14px; line-height: 1.4; display: flex; align-items: center; gap: 7px; }
-  .card-sub { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin-top: 2px; }
-  .kpi-unit { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .card-title { font-weight: 700; font-size: 14px; line-height: 1.35; display: flex; align-items: center; gap: 7px; }
+  .card-sub { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-top: 2px; }
+  .kpi-unit { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
 
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 2.5px 9px; border-radius: 99px; font-size: 11px; font-weight: 600;
-    border: 1px solid transparent; white-space: nowrap;
-  }
-  .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(21, 128, 61, 0.28); }
-  .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(180, 83, 9, 0.28); }
-  .badge-red { background: var(--red-soft); color: var(--red); border-color: rgba(220, 38, 38, 0.28); }
-  .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(37, 99, 235, 0.28); }
-  .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(217, 119, 70, 0.32); }
-  .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(124, 58, 237, 0.28); }
-
-  .spec-box {
-    display: flex; flex-direction: column;
+  /* COMPACT SPEC STRIP (replaces bulky 6-box grid) */
+  .spec-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
     background: var(--bg-card-alt);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 10px 12px;
-    min-width: 0;
+    margin-bottom: 10px;
   }
-  .spec-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
-  .spec-value { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .spec-sub { font-size: 11px; color: var(--text-muted); margin-top: auto; padding-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spec-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .spec-tag span { color: var(--text-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+  .spec-tag strong { color: var(--text-main); font-weight: 700; }
 
-  .table-wrap { overflow-x: auto; max-height: 460px; border: 1px solid var(--border); border-radius: 14px; background: rgba(0, 0, 0, 0.08); }
-  [data-theme="light"] .table-wrap { background: rgba(255, 255, 255, 0.55); }
-  table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+  /* BADGES */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(21, 128, 61, 0.22); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(180, 83, 9, 0.22); }
+  .badge-red { background: var(--red-soft); color: var(--red); border-color: rgba(220, 38, 38, 0.22); }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(37, 99, 235, 0.22); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(217, 107, 52, 0.26); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(124, 58, 237, 0.22); }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; max-height: 360px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th {
     position: sticky; top: 0;
-    background: rgba(18, 22, 32, 0.92);
+    background: var(--bg-card-alt);
     color: var(--text-muted); font-weight: 600; text-align: left; font-size: 11.5px;
-    padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 2;
+    padding: 8px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 2;
   }
-  [data-theme="light"] th { background: rgba(241, 245, 249, 0.96); color: #334155; }
-  td { padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; line-height: 1.45; }
-  tr:hover td { background: rgba(255, 255, 255, 0.04); }
-  [data-theme="light"] tr:hover td { background: rgba(15, 23, 42, 0.025); }
+  td { padding: 8px 11px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; line-height: 1.4; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-card-alt); }
   .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  .combo-card {
+  /* CLEAN COMBO & ADVISOR CARDS (Reduced visual clutter) */
+  .combo-card, .advisor-card {
     border: 1px solid var(--border);
-    border-left: 5px solid var(--blue);
+    border-left: 4px solid var(--green);
     border-radius: 14px;
-    padding: 15px 18px;
+    padding: 15px 17px;
     margin-bottom: 14px;
-    background: var(--bg-card-alt);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
   }
-  .combo-card.exact { border-left-color: var(--green); }
   .combo-card.upgrade { border-left-color: var(--blue); }
   .combo-card.order-promo { border-left-color: var(--purple); }
   .combo-card.group-promo { border-left-color: var(--accent); }
+  .advisor-card.state-swap { border-left-color: var(--amber); }
+  .advisor-card.state-oos { border-left-color: var(--red); opacity: 0.85; }
+  .advisor-card.state-custom { border-left-color: var(--purple); }
 
+  .card-top-row, .advisor-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-start; gap: 12px; margin-bottom: 8px;
+  }
   .combo-sku {
     font-family: var(--mono);
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 700;
-    background: var(--bg-input);
-    padding: 3px 10px;
-    border-radius: 8px;
+    background: var(--bg-card-alt);
+    padding: 3px 9px;
+    border-radius: 7px;
     border: 1px solid var(--border);
+    color: var(--text-main);
   }
   .ck-code {
     font-family: var(--mono);
@@ -426,50 +447,71 @@
     background: var(--blue-soft);
     padding: 2px 7px;
     border-radius: 6px;
-    border: 1px solid rgba(37, 99, 235, 0.25);
     display: inline-block;
   }
-  .discount-amt { font-weight: 800; font-size: 13.5px; color: var(--red); font-family: var(--mono); white-space: nowrap; }
+  .discount-amt { font-weight: 700; font-size: 13px; color: var(--red); font-family: var(--mono); white-space: nowrap; }
 
-  .ck-highlight-box {
-    background: var(--blue-soft);
-    border: 1px solid rgba(37, 99, 235, 0.22);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 8px 0 10px;
+  .advisor-price-col { text-align: right; flex-shrink: 0; }
+  .price-net { font-size: 18px; font-weight: 800; color: var(--red); font-family: var(--mono); line-height: 1.2; }
+  .price-old { font-size: 12px; color: var(--text-dim); text-decoration: line-through; font-family: var(--mono); }
+
+  /* Subtle neutral CK summary strip instead of heavy colored boxes */
+  .ck-summary-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; background: var(--bg-card-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 12px; margin: 10px 0;
   }
-  .ck-pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .ck-pill-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .ck-pill-item {
     display: inline-flex; align-items: center; gap: 6px;
-    background: var(--bg-card-strong); border: 1px solid var(--border);
-    border-radius: 8px; padding: 4px 9px; font-size: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 7px; padding: 3px 8px; font-size: 12px;
   }
 
-  .total-discount-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; background: var(--red-soft); border: 1px solid rgba(220, 38, 38, 0.25);
-    border-radius: 10px; padding: 8px 12px; margin-top: 10px;
+  .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .spec-chip {
+    font-size: 11.5px; padding: 2px 8px; border-radius: 6px;
+    background: var(--bg-card-alt); border: 1px solid var(--border-subtle);
+    font-family: var(--mono); color: var(--text-muted);
+  }
+  .reason-box {
+    font-size: 12px; padding: 7px 11px; border-radius: 8px;
+    background: var(--bg-card-alt); border-left: 3px solid var(--green);
+    color: var(--text-main); margin: 8px 0;
+  }
+  .swap-box {
+    font-size: 12px; padding: 8px 11px; border-radius: 8px;
+    background: var(--amber-soft); border: 1px solid rgba(180, 83, 9, 0.22);
+    margin: 8px 0;
+  }
+
+  .empty-placeholder {
+    padding: 36px 20px;
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
   }
 
   .universal-drop {
-    border: 1.5px dashed rgba(217, 119, 70, 0.50);
+    border: 1.5px dashed rgba(217, 107, 52, 0.45);
     background: var(--accent-soft);
     border-radius: var(--radius);
     padding: 18px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.15s;
   }
-  .universal-drop:hover, .universal-drop.dragover { transform: translateY(-1px); border-color: var(--accent); }
+  .universal-drop:hover, .universal-drop.dragover { border-color: var(--accent); }
 
   .view-section { display: none; }
   .view-section.active { display: block; }
 
   .toast {
-    position: fixed; bottom: 22px; right: 22px; z-index: 9999;
-    background: var(--bg-card-strong); color: var(--text-main);
-    border: 1px solid var(--border-glow);
-    padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    background: var(--text-main); color: var(--bg-card);
+    padding: 9px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
     box-shadow: var(--shadow); opacity: 0; transform: translateY(10px);
     pointer-events: none; transition: all 0.2s ease;
   }
@@ -477,8 +519,8 @@
 
   code { font-family: var(--mono); font-size: 12px; }
 
-  /* NEW ADVISOR UI COMPONENTS (PM OS v4.1) */
-  .preset-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  /* FILTERS & PRESETS */
+  .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .preset-pill {
     padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
     background: var(--bg-card-alt); border: 1px solid var(--border);
@@ -486,87 +528,71 @@
   }
   .preset-pill:hover { border-color: var(--accent); color: var(--text-main); }
   .preset-pill.active {
-    background: linear-gradient(135deg, rgba(246, 166, 126, 0.28), rgba(124, 184, 247, 0.16));
-    border-color: rgba(246, 166, 126, 0.55); color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent); color: var(--accent);
   }
 
+  .filter-bar-primary {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px; margin-top: 12px; align-items: end;
+  }
   .filter-grid {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px; margin-top: 12px; align-items: end;
   }
-  @media (max-width: 1120px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .filter-grid { grid-template-columns: 1fr; } }
-  .filter-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  @media (max-width: 1024px) {
+    .filter-bar-primary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .filter-bar-primary, .filter-grid { grid-template-columns: 1fr; }
+  }
+  .filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .filter-label {
     font-size: 11px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.04em; color: var(--text-muted);
   }
   .filter-field select, .filter-field input { width: 100%; }
 
+  .advanced-filters-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .advanced-filters-box > summary {
+    cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+    user-select: none; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .advanced-filters-box > summary::-webkit-details-marker { display: none; }
+  .advanced-filters-box > summary:hover { color: var(--accent); }
+
   .need-cards {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px; margin-bottom: 14px;
+    gap: 10px; margin-bottom: 12px;
   }
   @media (max-width: 1280px) { .need-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 720px) { .need-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .need-card {
     background: var(--bg-card-alt); border: 1.5px solid var(--border);
-    border-radius: 14px; padding: 12px 13px; cursor: pointer;
-    transition: all 0.16s ease; display: flex; flex-direction: column; gap: 4px;
+    border-radius: 12px; padding: 11px 12px; cursor: pointer;
+    transition: all 0.15s ease; display: flex; flex-direction: column; gap: 4px;
     user-select: none;
   }
-  .need-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .need-card:hover { border-color: var(--accent); }
   .need-card.active {
-    background: linear-gradient(135deg, rgba(246, 166, 126, 0.22), rgba(124, 184, 247, 0.14));
+    background: var(--accent-soft);
     border-color: var(--accent);
-    box-shadow: 0 6px 18px rgba(217, 119, 70, 0.14);
   }
   .need-title { font-weight: 700; font-size: 13px; color: var(--text-main); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .need-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
-  .need-spec { font-size: 11px; font-family: var(--mono); color: var(--blue); margin-top: auto; padding-top: 4px; }
+  .need-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
+  .need-spec { font-size: 11px; font-family: var(--mono); color: var(--blue); margin-top: auto; padding-top: 3px; }
 
-  .advisor-card {
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--green);
-    border-radius: 14px;
-    padding: 14px 17px;
-    margin-bottom: 13px;
-    background: var(--bg-card-alt);
-  }
-  .advisor-card.state-swap { border-left-color: var(--amber); }
-  .advisor-card.state-oos { border-left-color: var(--red); opacity: 0.88; }
-  .advisor-card.state-custom { border-left-color: var(--purple); }
-
-  .advisor-top {
-    display: flex; flex-wrap: wrap; justify-content: space-between;
-    align-items: flex-start; gap: 12px; margin-bottom: 8px;
-  }
-  .advisor-price-col { text-align: right; flex-shrink: 0; }
-  .price-net { font-size: 18px; font-weight: 800; color: var(--red); font-family: var(--mono); }
-  .price-old { font-size: 12px; color: var(--text-dim); text-decoration: line-through; font-family: var(--mono); }
-  .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
-  .spec-chip {
-    font-size: 11.5px; padding: 2px 8px; border-radius: 7px;
-    background: var(--bg-input); border: 1px solid var(--border-subtle);
-    font-family: var(--mono); color: var(--text-main);
-  }
-  .reason-box {
-    font-size: 12px; padding: 7px 11px; border-radius: 9px;
-    background: var(--green-soft); border: 1px solid rgba(21, 128, 61, 0.22);
-    color: var(--text-main); margin: 7px 0;
-  }
-  .swap-box {
-    font-size: 12px; padding: 8px 11px; border-radius: 9px;
-    background: var(--amber-soft); border: 1px solid rgba(180, 83, 9, 0.26);
-    margin: 7px 0;
-  }
   .summary-strip {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 10px 14px; border-radius: 12px;
-    background: var(--bg-card-alt); border: 1px solid var(--border);
+    gap: 10px; padding: 9px 14px; border-radius: 10px;
+    background: var(--bg-card); border: 1px solid var(--border);
     margin-bottom: 14px; font-size: 12.5px;
   }
-
 </style>
 </head>
 <body>
@@ -574,8 +600,8 @@
 <aside class="sidebar">
   <div class="brand-box">
     <div>
-      <div class="brand-title"><span>Combo &amp; KM OS</span> <span class="brand-badge">v4.1</span></div>
-      <div class="brand-sub">Local IndexedDB • GitHub</div>
+      <div class="brand-title"><span>Combo &amp; KM OS</span> <span class="brand-badge">v4.2</span></div>
+      <div class="brand-sub">Sales Checker • Offline / GitHub</div>
     </div>
     <button class="rail-toggle" onclick="document.body.classList.toggle('rail-collapsed')" title="Thu gọn / Mở rộng">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
@@ -604,7 +630,8 @@
     </span>
     <span class="nav-pill" id="pillNeedsCount">5</span>
   </div>
-  <div class="nav-group-label">Đồng bộ &amp; GitHub</div>
+
+  <div class="nav-group-label">Dữ liệu &amp; Cập nhật</div>
   <div class="nav-item" data-view="ingest" onclick="switchView('ingest')">
     <span class="nav-left">
       <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -614,118 +641,112 @@
   </div>
 
   <div class="sidebar-footer">
-    <div class="db-status-row"><span><span class="status-dot" style="background:var(--green)"></span>Chế độ</span><span>Offline / GitHub</span></div>
-    <div class="db-status-row"><span><span class="status-dot" style="background:var(--blue)"></span>IndexedDB</span><span id="dbStateText">Sẵn sàng</span></div>
-    <div class="db-status-row"><span><span class="status-dot" style="background:var(--amber)"></span>CTKM</span><span>3 Loại (MH/ĐH/NH)</span></div>
+    <div class="db-status-row"><span><span class="status-dot" style="background:var(--green)"></span>Nguồn</span><span id="dbStateText">Sẵn sàng</span></div>
+    <div class="db-status-row"><span><span class="status-dot" style="background:var(--blue)"></span>CTKM</span><span>MH • ĐH • Nhóm</span></div>
   </div>
 </aside>
 
 <div class="main">
   <header class="topbar">
     <div class="page-heading">
-      <h1 id="viewTitle">Tra cứu Cấu hình Máy bộ &amp; 3 Loại Khuyến mãi</h1>
+      <h1 id="viewTitle">Tra cứu Cấu hình Máy bộ &amp; Khuyến mãi</h1>
       <p id="viewDesc">Dán list SKU từ Zalo / Htsoft • Tự khớp MB.* + Ck.Ban.* + KM Mặt hàng + KM Nhóm hàng</p>
     </div>
     <div class="controls-bar">
-      <span class="badge badge-blue" id="dataStatusPill">Đang nạp dữ liệu...</span>
-      <button class="btn btn-blue" onclick="triggerFolderSync()" title="Chọn thư mục chứa 4–5 file Excel trên PC (gồm Kho lkien)">Sync Folder</button>
-      <button class="btn btn-green" onclick="exportUpdatedHtml()" title="Xuất file index.html đã nhúng sẵn data mới nhất để đẩy lên GitHub">Xuất index.html (GitHub)</button>
-      <button class="btn" id="btnTheme">Sáng / Tối</button>
+      <span class="badge badge-green" id="dataStatusPill">Đang nạp...</span>
+      <button class="btn btn-xs" onclick="switchView('ingest')" title="Cập nhật file Excel mới">Cập nhật Data</button>
+      <button class="btn btn-xs" id="btnTheme" title="Đổi giao diện Sáng / Tối">Sáng / Tối</button>
     </div>
   </header>
 
+  <nav class="mobile-tabs">
+    <button type="button" class="mobile-tab-btn active" data-view="checker" onclick="switchView('checker')">Check SKU &amp; KM</button>
+    <button type="button" class="mobile-tab-btn" data-view="budget" onclick="switchView('budget')">Theo Giá &amp; Kho</button>
+    <button type="button" class="mobile-tab-btn" data-view="needs" onclick="switchView('needs')">Theo Nhu cầu</button>
+    <button type="button" class="mobile-tab-btn" data-view="ingest" onclick="switchView('ingest')">Sync Excel</button>
+  </nav>
+
   <div class="content">
-    <!-- TOP 4 KPI CARDS (STRICTLY ROW-SYNCHRONIZED LIKE PM OS) -->
-    <div class="grid-4">
-      <div class="card">
-        <div class="card-header"><span class="card-title">Cấu hình Máy bộ</span><span class="badge badge-accent" id="kpiComboSrc">Combo V1_2</span></div>
-        <div class="kpi-val" id="kpiComboCnt">0 <span class="kpi-unit">mã MB</span></div>
-        <div class="kpi-meta"><span>CB: <b id="kpiCbCnt">0</b></span><span>HH: <b id="kpiHhCnt">0</b></span><span>Base: <b id="kpiBaseCnt">0</b></span></div>
-      </div>
-      <div class="card">
-        <div class="card-header"><span class="card-title">Loại 1: KM Mặt hàng</span><span class="badge badge-green">V2 Mặt hàng</span></div>
-        <div class="kpi-val" id="kpiMhCnt">0 <span class="kpi-unit">dòng</span></div>
-        <div class="kpi-meta"><span id="kpiMhCtkm">0 CTKM</span><span>MB.* / CPU 7 món / Lẻ</span></div>
-      </div>
-      <div class="card">
-        <div class="card-header"><span class="card-title">Loại 2: KM Đơn hàng</span><span class="badge badge-purple">V2 Đơn hàng</span></div>
-        <div class="kpi-val" id="kpiDhCnt">0 <span class="kpi-unit">CTKM</span></div>
-        <div class="kpi-meta"><span id="kpiDhRows">0 bậc DS</span><span>HSSV / Mốc DS / Thẻ</span></div>
-      </div>
-      <div class="card">
-        <div class="card-header"><span class="card-title">Loại 3: KM Nhóm hàng</span><span class="badge badge-blue">V2 Nhóm hàng</span></div>
-        <div class="kpi-val" id="kpiNhCnt">0 <span class="kpi-unit">CTKM</span></div>
-        <div class="kpi-meta"><span id="kpiNhRows">0 nhóm</span><span>M06.* LCD / M25b.*</span></div>
-      </div>
-    </div>
-
-    <!-- VIEW 1: CHECKER -->
+    <!-- VIEW 1: SPLIT-VIEW CHECKER -->
     <section id="view-checker" class="view-section active">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Nhập danh sách SKU linh kiện, màn hình, phụ kiện hoặc mã cấu hình <code>MB.*</code></div>
-            <div class="card-sub">Tự động nhận diện ngay khi dán (Paste) hoặc nhấn <b>Ctrl + Enter</b> • Không phân biệt hãng linh kiện cùng thông số</div>
+      <div class="checker-workspace">
+        <!-- LEFT STICKY INPUT PANE -->
+        <div class="checker-left">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div>
+                <div class="card-title">Danh sách SKU / Mã <code>MB.*</code></div>
+                <div class="card-sub">Dán từ Zalo hoặc Htsoft (tự chạy khi Paste)</div>
+              </div>
+              <button type="button" class="btn btn-xs" onclick="clearAll()">Xoá</button>
+            </div>
+
+            <textarea id="skuInput" placeholder="Dán danh sách SKU vào đây...&#10;Ví dụ:&#10;I5.14400F.TR.V&#10;M.AR.B760M.PRO.RS.D5&#10;R5.16G.6000.CLF.Battle.Pure.C38&#10;SS.512.PT.P300.M2&#10;V.3060.8G.GG.GM.OC.2F&#10;P.SGT.AN650W.White&#10;Ca.Centaur.NOVA.White&#10;L.27.MSI.G274F"></textarea>
+
+            <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;height:36px;" onclick="runAnalysis()">Kiểm tra &amp; Gợi ý Mã (Ctrl + Enter)</button>
+
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chkOnlyActivePromo" checked onchange="runAnalysis()"> Chỉ hiện CTKM còn hiệu lực</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chkOnlyActiveCombo" checked onchange="runAnalysis()"> Chỉ hiện mã MB đang mở bán</label>
+            </div>
+
+            <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--border-subtle);">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-dim);margin-bottom:6px;">Dữ liệu thử nhanh</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                <button type="button" class="btn btn-xs" onclick="loadSample(1)">Mẫu 1: VP i5-14400</button>
+                <button type="button" class="btn btn-xs" onclick="loadSample(2)">Mẫu 2: i5-14400F + 3060</button>
+                <button type="button" class="btn btn-xs" onclick="loadSample(3)">Mẫu 3: R5 7500F + 5060</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <textarea id="skuInput" placeholder="Dán danh sách SKU từ Zalo hoặc copy từ Htsoft POS vào đây...&#10;Ví dụ:&#10;I5.14400F.TR.V&#10;M.AR.B760M.PRO.RS.D5&#10;R5.16G.6000.CLF.Battle.Pure.C38&#10;SS.512.PT.P300.M2&#10;V.3060.8G.GG.GM.OC.2F&#10;P.SGT.AN650W.White&#10;Ca.Centaur.NOVA.White&#10;L.27.MSI.G274F"></textarea>
-
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-            <button type="button" class="btn btn-primary" onclick="runAnalysis()">Kiểm tra &amp; Gợi ý Mã</button>
-            <button type="button" class="btn" onclick="clearAll()">Xoá toàn bộ</button>
-            <button type="button" class="btn btn-xs" onclick="loadSample(1)">Mẫu 1: VP i5-14400 + 16GB</button>
-            <button type="button" class="btn btn-xs" onclick="loadSample(2)">Mẫu 2: Gaming i5-14400F + RTX 3060 + LCD MSI</button>
-            <button type="button" class="btn btn-xs" onclick="loadSample(3)">Mẫu 3: Gaming R5 7500F + RTX 5060</button>
+        <!-- RIGHT RESULTS PANE -->
+        <div class="checker-right">
+          <div id="checkerEmptyState" class="empty-placeholder">
+            <div style="font-weight:700;font-size:14px;color:var(--text-main);margin-bottom:4px;">Sẵn sàng tra cứu cấu hình &amp; khuyến mãi</div>
+            <div style="font-size:12.5px;">Dán danh sách mã SKU ở khung bên trái hoặc bấm chọn một <b>Mẫu thử nhanh</b> để xem gợi ý mã <code>MB.*</code> và chiết khấu <code>Ck.Ban.*</code> ngay tại đây.</div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;">
-            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chkOnlyActivePromo" checked onchange="runAnalysis()"> Chỉ hiện CTKM còn hiệu lực</label>
-            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chkOnlyActiveCombo" checked onchange="runAnalysis()"> Chỉ hiện mã MB đang mở bán</label>
+
+          <!-- COMPACT PARSED SPECS -->
+          <div class="card" id="specCard" style="display:none;padding:13px 16px;">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div class="card-title">Thông số nhận diện</div>
+              <span class="badge badge-blue" id="partCountBadge">0 dòng</span>
+            </div>
+            <div class="spec-strip" id="specGrid"></div>
+            <details id="parsedItemsDetails">
+              <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--text-muted);">Chi tiết từng mã SKU đã nhập</summary>
+              <div class="table-wrap" style="margin-top:8px;max-height:240px;">
+                <table id="parsedSkuTable">
+                  <thead>
+                    <tr>
+                      <th style="width:42px;">#</th>
+                      <th>Mã SKU</th>
+                      <th style="width:145px;">Phân loại</th>
+                      <th style="width:110px;">Nhóm</th>
+                      <th style="width:48px;">SL</th>
+                      <th>Thông số bóc tách</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          <!-- COMBOS + PROMOS -->
+          <div class="card" id="resultCard" style="display:none;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Mã Cấu hình (<code>MB.*</code>) &amp; Khuyến mãi Áp dụng</div>
+                <div class="card-sub">Tự khớp linh kiện cùng thông số • Không cộng dồn các CTKM PC chính</div>
+              </div>
+              <span class="badge badge-green" id="matchCountBadge">0 cấu hình</span>
+            </div>
+            <div id="resultsContainer"></div>
           </div>
         </div>
-      </div>
-
-      <!-- STEP 1: PARSED TECHNICAL SPECS -->
-      <div class="card" id="specCard" style="display:none;">
-        <div class="card-header">
-          <div>
-            <div class="card-title">1. Phân tích Thông số Kỹ thuật &amp; Nhóm hàng từ Danh sách SKU</div>
-            <div class="card-sub">Tự bóc tách CPU, VGA, RAM, SSD, Mainboard, Màn hình &amp; Nhóm hàng (<code>M06.*</code>, <code>M25b.*</code>)</div>
-          </div>
-          <span class="badge badge-blue" id="partCountBadge">0 dòng</span>
-        </div>
-        <div class="spec-grid" id="specGrid"></div>
-        <details id="parsedItemsDetails">
-          <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-muted);">Xem chi tiết từng mã SKU đã nhận diện</summary>
-          <div class="table-wrap" style="margin-top:8px;max-height:260px;">
-            <table id="parsedSkuTable">
-              <thead>
-                <tr>
-                  <th style="width:45px;">STT</th>
-                  <th>Mã SKU</th>
-                  <th style="width:155px;">Phân loại</th>
-                  <th style="width:120px;">Nhóm hàng</th>
-                  <th style="width:55px;">SL</th>
-                  <th>Thông số bóc tách</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </details>
-      </div>
-
-      <!-- STEP 2: COMBOS + 3 PROMO TYPES -->
-      <div class="card" id="resultCard" style="display:none;">
-        <div class="card-header">
-          <div>
-            <div class="card-title">2. Gợi ý Mã Cấu hình (<code>MB.*</code>) &amp; Toàn bộ 3 Loại Khuyến mãi Tương ứng</div>
-            <div class="card-sub">Bao gồm: (1) KM Mặt hàng <code>MB.*</code> / CPU 7 món / LK lẻ • (2) KM Nhóm hàng (LCD kèm PC...)</div>
-          </div>
-          <span class="badge badge-green" id="matchCountBadge">0 cấu hình</span>
-        </div>
-        <div id="resultsContainer"></div>
       </div>
     </section>
 
@@ -734,84 +755,86 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Gợi ý Cấu hình theo Tầm giá &amp; Tồn kho Đang có</div>
-            <div class="card-sub">Đối chiếu tồn kho thực tế từ <code>Kho lkien.xlsx</code> &amp; BOM chuẩn <code>Combo V1_2</code> • Tính luôn giá sau <code>Ck.Ban.*</code></div>
+            <div class="card-title">Gợi ý Cấu hình theo Tầm giá &amp; Tồn kho</div>
+            <div class="card-sub">Tính giá sau <code>Ck.Ban.*</code> và đối chiếu tồn kho thực tế</div>
           </div>
           <span class="badge badge-green" id="budInvBadge">Đang kiểm tra kho...</span>
         </div>
 
-        <div style="margin-bottom:10px;">
-          <div class="filter-label" style="margin-bottom:6px;">Chọn nhanh khoảng giá</div>
-          <div class="preset-pills" id="budPresets">
-            <button type="button" class="preset-pill active" data-min="" data-max="" onclick="setBudgetPreset(this)">Tất cả tầm giá</button>
-            <button type="button" class="preset-pill" data-min="0" data-max="10" onclick="setBudgetPreset(this)">Dưới 10 triệu</button>
-            <button type="button" class="preset-pill" data-min="10" data-max="15" onclick="setBudgetPreset(this)">10 – 15 triệu</button>
-            <button type="button" class="preset-pill" data-min="15" data-max="25" onclick="setBudgetPreset(this)">15 – 25 triệu</button>
-            <button type="button" class="preset-pill" data-min="25" data-max="40" onclick="setBudgetPreset(this)">25 – 40 triệu</button>
-            <button type="button" class="preset-pill" data-min="40" data-max="999" onclick="setBudgetPreset(this)">Trên 40 triệu</button>
-          </div>
+        <div class="preset-pills" id="budPresets">
+          <button type="button" class="preset-pill active" data-min="" data-max="" onclick="setBudgetPreset(this)">Tất cả tầm giá</button>
+          <button type="button" class="preset-pill" data-min="0" data-max="10" onclick="setBudgetPreset(this)">Dưới 10 triệu</button>
+          <button type="button" class="preset-pill" data-min="10" data-max="15" onclick="setBudgetPreset(this)">10 – 15 triệu</button>
+          <button type="button" class="preset-pill" data-min="15" data-max="25" onclick="setBudgetPreset(this)">15 – 25 triệu</button>
+          <button type="button" class="preset-pill" data-min="25" data-max="40" onclick="setBudgetPreset(this)">25 – 40 triệu</button>
+          <button type="button" class="preset-pill" data-min="40" data-max="999" onclick="setBudgetPreset(this)">Trên 40 triệu</button>
         </div>
 
-        <div class="filter-grid">
+        <div class="filter-bar-primary">
           <div class="filter-field">
-            <label class="filter-label" for="budMin">Giá từ (triệu VNĐ)</label>
-            <input type="number" id="budMin" min="0" step="0.5" placeholder="VD: 10" oninput="syncBudgetPresetHighlight(); renderBudgetAdvisor()">
+            <label class="filter-label" for="budSearch">Tìm nhanh cấu hình / CPU / VGA</label>
+            <input type="text" id="budSearch" placeholder="VD: 14400F, 5060, 3060, Office..." oninput="renderBudgetAdvisor()">
           </div>
           <div class="filter-field">
-            <label class="filter-label" for="budMax">Đến (triệu VNĐ)</label>
-            <input type="number" id="budMax" min="0" step="0.5" placeholder="VD: 25" oninput="syncBudgetPresetHighlight(); renderBudgetAdvisor()">
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="budBranch">Kho / Chi nhánh kiểm tồn</label>
+            <label class="filter-label" for="budBranch">Kho kiểm tồn</label>
             <select id="budBranch" onchange="renderBudgetAdvisor()"></select>
           </div>
           <div class="filter-field">
-            <label class="filter-label" for="budStockMode">Trạng thái Tồn kho</label>
+            <label class="filter-label" for="budStockMode">Trạng thái hàng</label>
             <select id="budStockMode" onchange="renderBudgetAdvisor()">
               <option value="ready">Đủ hàng lắp ngay (Tồn ≥ 1)</option>
-              <option value="swap" selected>Đủ hàng + Đổi LK tương đương (thiếu 1-2 món)</option>
-              <option value="all">Tất cả cấu hình (kể cả hết hàng)</option>
+              <option value="swap" selected>Đủ hàng + Đổi LK tương đương</option>
+              <option value="all">Tất cả cấu hình (kể cả hết)</option>
             </select>
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="budType">Phân loại PC</label>
-            <select id="budType" onchange="renderBudgetAdvisor()">
-              <option value="all">Tất cả loại máy</option>
-              <option value="office">Văn phòng / iGPU (Không VGA rời)</option>
-              <option value="gaming">Gaming / Đồ họa (Có VGA rời)</option>
-              <option value="barebone">Barebone (MB.BASE)</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="budCpuBrand">Hãng CPU</label>
-            <select id="budCpuBrand" onchange="renderBudgetAdvisor()">
-              <option value="all">Tất cả (Intel &amp; AMD)</option>
-              <option value="intel">Intel (Core / Ultra)</option>
-              <option value="amd">AMD (Ryzen)</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="budSort">Sắp xếp theo</label>
-            <select id="budSort" onchange="renderBudgetAdvisor()">
-              <option value="stock_price">Ưu tiên Đủ kho → Giá tốt</option>
-              <option value="price_asc">Giá sau KM: Thấp → Cao</option>
-              <option value="price_desc">Giá sau KM: Cao → Thấp</option>
-              <option value="discount_desc">Tiền giảm KM nhiều nhất</option>
-              <option value="stock_desc">Tồn lắp được nhiều nhất</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="budSearch">Lọc nhanh từ khóa / SKU</label>
-            <input type="text" id="budSearch" placeholder="VD: 14400F, 5060, 3060..." oninput="renderBudgetAdvisor()">
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12.5px;padding-top:10px;border-top:1px solid var(--border-subtle);">
-          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="budUseNetPrice" checked onchange="renderBudgetAdvisor()"> Lọc theo Giá sau KM tốt nhất</label>
-          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="budOnlyActiveCombo" checked onchange="renderBudgetAdvisor()"> Bỏ mã MB đã dừng bán</label>
-          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="budIncludeDemo" checked onchange="renderBudgetAdvisor()"> Hiện kèm hàng Trưng bày / Demo (.LS/.TB)</label>
-          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="budIncludeCustom7" checked onchange="renderBudgetAdvisor()"> Gợi ý thêm Build 7 món lẻ từ Kho (KM CPU 7 món)</label>
-        </div>
+        <details class="advanced-filters-box">
+          <summary>Bộ lọc nâng cao (Khoảng giá lẻ, Hãng CPU, Loại máy, Sắp xếp...)</summary>
+          <div class="filter-grid">
+            <div class="filter-field">
+              <label class="filter-label" for="budMin">Giá từ (triệu)</label>
+              <input type="number" id="budMin" min="0" step="0.5" placeholder="VD: 10" oninput="syncBudgetPresetHighlight(); renderBudgetAdvisor()">
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="budMax">Đến (triệu)</label>
+              <input type="number" id="budMax" min="0" step="0.5" placeholder="VD: 25" oninput="syncBudgetPresetHighlight(); renderBudgetAdvisor()">
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="budType">Phân loại PC</label>
+              <select id="budType" onchange="renderBudgetAdvisor()">
+                <option value="all">Tất cả loại máy</option>
+                <option value="office">Văn phòng / iGPU</option>
+                <option value="gaming">Gaming / Đồ họa (VGA rời)</option>
+                <option value="barebone">Barebone (MB.BASE)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="budCpuBrand">Hãng CPU</label>
+              <select id="budCpuBrand" onchange="renderBudgetAdvisor()">
+                <option value="all">Tất cả (Intel &amp; AMD)</option>
+                <option value="intel">Intel (Core / Ultra)</option>
+                <option value="amd">AMD (Ryzen)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="budSort">Sắp xếp theo</label>
+              <select id="budSort" onchange="renderBudgetAdvisor()">
+                <option value="stock_price">Ưu tiên Đủ kho → Giá tốt</option>
+                <option value="price_asc">Giá sau KM: Thấp → Cao</option>
+                <option value="price_desc">Giá sau KM: Cao → Thấp</option>
+                <option value="discount_desc">Tiền giảm KM nhiều nhất</option>
+                <option value="stock_desc">Tồn lắp được nhiều nhất</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--text-muted);">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="budUseNetPrice" checked onchange="renderBudgetAdvisor()"> Lọc theo Giá sau KM</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="budOnlyActiveCombo" checked onchange="renderBudgetAdvisor()"> Bỏ mã MB dừng bán</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="budIncludeDemo" checked onchange="renderBudgetAdvisor()"> Kèm hàng Demo (.LS/.TB)</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="budIncludeCustom7" checked onchange="renderBudgetAdvisor()"> Gợi ý Build 7 món lẻ từ Kho</label>
+          </div>
+        </details>
       </div>
 
       <div class="summary-strip" id="budgetSummaryBar"></div>
@@ -824,7 +847,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">Tư vấn Cấu hình theo Nhu cầu Khách hàng</div>
-            <div class="card-sub">Chọn nhu cầu sử dụng để chấm điểm CPU, VGA, RAM, SSD phù hợp nhất • Tự ưu tiên máy còn tồn kho &amp; có CTKM tốt</div>
+            <div class="card-sub">Chọn nhóm nhu cầu để tự động chấm điểm phần cứng phù hợp nhất</div>
           </div>
           <span class="badge badge-purple" id="needInvBadge">5 nhóm nhu cầu</span>
         </div>
@@ -832,64 +855,38 @@
         <div class="need-cards" id="needCardsContainer">
           <div class="need-card active" data-need="office" onclick="selectNeedProfile('office')">
             <div class="need-title"><span>Văn phòng &amp; Học tập</span><span class="badge badge-green">7–15tr</span></div>
-            <div class="need-desc">Word, Excel nặng, MISA, Chrome nhiều tab, Zoom, mượt mà &amp; tiết kiệm.</div>
+            <div class="need-desc">Word, Excel nặng, MISA, Chrome nhiều tab, Zoom mượt mà.</div>
             <div class="need-spec">i3/i5/R3/R5 • RAM ≥8GB • iGPU</div>
           </div>
           <div class="need-card" data-need="esports" onclick="selectNeedProfile('esports')">
             <div class="need-title"><span>Gaming eSports</span><span class="badge badge-blue">11–24tr</span></div>
-            <div class="need-desc">LMHT, Valorant, CS2, FC Online, PUBG Full HD FPS cao ổn định.</div>
-            <div class="need-spec">VGA RX560/6500XT/3050/3060 • 16GB</div>
+            <div class="need-desc">LMHT, Valorant, CS2, FC Online, PUBG Full HD FPS cao.</div>
+            <div class="need-spec">RX560/6500XT/3050/3060 • 16GB</div>
           </div>
           <div class="need-card" data-need="aaa" onclick="selectNeedProfile('aaa')">
             <div class="need-title"><span>Gaming AAA &amp; Stream</span><span class="badge badge-accent">22–50tr</span></div>
-            <div class="need-desc">Black Myth Wukong, Cyberpunk, 1080p–2K High/Ultra, livestream OBS.</div>
-            <div class="need-spec">RTX 3060/5060/5070/RX7600 • ≥16GB</div>
+            <div class="need-desc">Wukong, Cyberpunk, 1080p–2K High/Ultra, livestream OBS.</div>
+            <div class="need-spec">RTX 3060/5060/5070 • ≥16GB</div>
           </div>
           <div class="need-card" data-need="design" onclick="selectNeedProfile('design')">
-            <div class="need-title"><span>Đồ họa 2D &amp; Edit Video</span><span class="badge badge-purple">18–55tr</span></div>
-            <div class="need-desc">Photoshop, Premiere, CapCut PC, AutoCAD, SketchUp, V-Ray, Blender.</div>
-            <div class="need-spec">Đa nhân + RTX CUDA • RAM ≥16–32GB</div>
+            <div class="need-title"><span>Đồ họa &amp; Edit Video</span><span class="badge badge-purple">18–55tr</span></div>
+            <div class="need-desc">Photoshop, Premiere, CapCut, AutoCAD, SketchUp, Blender.</div>
+            <div class="need-spec">Đa nhân + RTX CUDA • ≥16–32GB</div>
           </div>
           <div class="need-card" data-need="workstation" onclick="selectNeedProfile('workstation')">
             <div class="need-title"><span>AI / Render 3D Nặng</span><span class="badge badge-red">&gt; 38tr</span></div>
-            <div class="need-desc">Local LLM, Stable Diffusion, 4K Timeline, 3D Render nặng chuyên nghiệp.</div>
-            <div class="need-spec">i7/Ultra7-9/X3D • RTX 5060Ti–5090 • ≥32GB</div>
+            <div class="need-desc">Local LLM, Stable Diffusion, 4K Timeline, 3D Render nặng.</div>
+            <div class="need-spec">i7/Ultra7-9/X3D • RTX 5060Ti+</div>
           </div>
         </div>
 
-        <div class="filter-grid">
+        <div class="filter-bar-primary">
           <div class="filter-field">
             <label class="filter-label" for="needMaxPrice">Ngân sách tối đa (triệu VNĐ)</label>
             <input type="number" id="needMaxPrice" min="0" step="1" placeholder="Không giới hạn (VD: 25)" oninput="renderNeedsAdvisor()">
           </div>
           <div class="filter-field">
-            <label class="filter-label" for="needCpuBrand">Ưu tiên CPU</label>
-            <select id="needCpuBrand" onchange="renderNeedsAdvisor()">
-              <option value="all">Cả Intel &amp; AMD</option>
-              <option value="intel">Intel (Core / Ultra)</option>
-              <option value="amd">AMD (Ryzen)</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="needMinRam">RAM tối thiểu</label>
-            <select id="needMinRam" onchange="renderNeedsAdvisor()">
-              <option value="0">Tự động theo nhu cầu</option>
-              <option value="8">Tối thiểu 8GB</option>
-              <option value="16">Tối thiểu 16GB</option>
-              <option value="32">Tối thiểu 32GB</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="needMinSsd">SSD tối thiểu</label>
-            <select id="needMinSsd" onchange="renderNeedsAdvisor()">
-              <option value="0">Tự động theo nhu cầu</option>
-              <option value="256">Tối thiểu 256GB</option>
-              <option value="512">Tối thiểu 512GB</option>
-              <option value="1024">Tối thiểu 1TB</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label class="filter-label" for="needBranch">Kho / Chi nhánh kiểm tồn</label>
+            <label class="filter-label" for="needBranch">Kho kiểm tồn</label>
             <select id="needBranch" onchange="renderNeedsAdvisor()"></select>
           </div>
           <div class="filter-field">
@@ -902,19 +899,41 @@
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);font-size:12.5px;">
-          <div class="preset-pills">
-            <button type="button" class="preset-pill" onclick="document.getElementById('needMaxPrice').value='';renderNeedsAdvisor()">Ngân sách mở</button>
-            <button type="button" class="preset-pill" onclick="document.getElementById('needMaxPrice').value='12';renderNeedsAdvisor()">≤ 12tr</button>
-            <button type="button" class="preset-pill" onclick="document.getElementById('needMaxPrice').value='20';renderNeedsAdvisor()">≤ 20tr</button>
-            <button type="button" class="preset-pill" onclick="document.getElementById('needMaxPrice').value='30';renderNeedsAdvisor()">≤ 30tr</button>
-            <button type="button" class="preset-pill" onclick="document.getElementById('needMaxPrice').value='50';renderNeedsAdvisor()">≤ 50tr</button>
+        <details class="advanced-filters-box">
+          <summary>Tùy chỉnh cấu hình tối thiểu (Hãng CPU, RAM, SSD, Wi-Fi...)</summary>
+          <div class="filter-grid">
+            <div class="filter-field">
+              <label class="filter-label" for="needCpuBrand">Ưu tiên CPU</label>
+              <select id="needCpuBrand" onchange="renderNeedsAdvisor()">
+                <option value="all">Cả Intel &amp; AMD</option>
+                <option value="intel">Intel (Core / Ultra)</option>
+                <option value="amd">AMD (Ryzen)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="needMinRam">RAM tối thiểu</label>
+              <select id="needMinRam" onchange="renderNeedsAdvisor()">
+                <option value="0">Tự động theo nhu cầu</option>
+                <option value="8">Tối thiểu 8GB</option>
+                <option value="16">Tối thiểu 16GB</option>
+                <option value="32">Tối thiểu 32GB</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="needMinSsd">SSD tối thiểu</label>
+              <select id="needMinSsd" onchange="renderNeedsAdvisor()">
+                <option value="0">Tự động theo nhu cầu</option>
+                <option value="256">Tối thiểu 256GB</option>
+                <option value="512">Tối thiểu 512GB</option>
+                <option value="1024">Tối thiểu 1TB</option>
+              </select>
+            </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;">
-            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="needWifiOnly" onchange="renderNeedsAdvisor()"> Bắt buộc có Wi-Fi sẵn</label>
-            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="needIncludeCustom7" checked onchange="renderNeedsAdvisor()"> Kèm gợi ý Build 7 món từ Kho</label>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--text-muted);">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="needWifiOnly" onchange="renderNeedsAdvisor()"> Bắt buộc có Wi-Fi sẵn</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="needIncludeCustom7" checked onchange="renderNeedsAdvisor()"> Kèm gợi ý Build 7 món từ Kho</label>
           </div>
-        </div>
+        </details>
       </div>
 
       <div class="summary-strip" id="needsSummaryBar"></div>
@@ -923,25 +942,49 @@
 
     <!-- VIEW 4: LOCAL SYNC & GITHUB EXPORT -->
     <section id="view-ingest" class="view-section">
+      <!-- MOVED TOP 4 KPI CARDS HERE WHERE SYSTEM METRICS BELONG -->
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Cấu hình Máy bộ</span><span class="badge badge-accent" id="kpiComboSrc">Combo V1_2</span></div>
+          <div class="kpi-val" id="kpiComboCnt">0 <span class="kpi-unit">mã MB</span></div>
+          <div class="kpi-meta"><span>CB: <b id="kpiCbCnt">0</b></span><span>HH: <b id="kpiHhCnt">0</b></span><span>Base: <b id="kpiBaseCnt">0</b></span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Loại 1: KM Mặt hàng</span><span class="badge badge-green">V2 Mặt hàng</span></div>
+          <div class="kpi-val" id="kpiMhCnt">0 <span class="kpi-unit">dòng</span></div>
+          <div class="kpi-meta"><span id="kpiMhCtkm">0 CTKM</span><span>MB.* / CPU 7 món</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Loại 2: KM Đơn hàng</span><span class="badge badge-purple">V2 Đơn hàng</span></div>
+          <div class="kpi-val" id="kpiDhCnt">0 <span class="kpi-unit">CTKM</span></div>
+          <div class="kpi-meta"><span id="kpiDhRows">0 bậc DS</span><span>HSSV / Mốc DS</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Loại 3: KM Nhóm hàng</span><span class="badge badge-blue">V2 Nhóm hàng</span></div>
+          <div class="kpi-val" id="kpiNhCnt">0 <span class="kpi-unit">CTKM</span></div>
+          <div class="kpi-meta"><span id="kpiNhRows">0 nhóm</span><span>M06.* LCD / M25b.*</span></div>
+        </div>
+      </div>
+
       <input type="file" id="folderInputChrome" webkitdirectory directory multiple style="display:none">
       <input type="file" id="multiFileInput" multiple accept=".xls,.xlsx,.csv" style="display:none">
 
-      <div class="grid-2" style="margin-bottom:18px;">
+      <div class="grid-2">
         <div class="universal-drop" style="border-color:var(--blue);background:var(--blue-soft);" onclick="triggerFolderSync()">
-          <div style="font-size:15.5px;font-weight:800;margin-bottom:5px;">Sync Thư mục Local trên Chrome (Kiểu PM OS)</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Sync Thư mục Local trên Chrome</div>
           <div style="color:var(--text-muted);font-size:12px;">
-            Chọn thẳng thư mục chứa các file Excel (<code>Combo V1_2</code>, <code>V2 Mặt hàng</code>, <code>V2 Đơn hàng</code>, <code>V2 Nhóm hàng</code>, <code>Kho lkien</code>). Hệ thống tự quét và lưu vào <b>IndexedDB</b>.
+            Chọn thư mục chứa các file Excel (<code>Combo V1_2</code>, <code>V2 Mặt hàng</code>, <code>V2 Đơn hàng</code>, <code>V2 Nhóm hàng</code>, <code>Kho lkien</code>) để lưu vào <b>IndexedDB</b>.
           </div>
         </div>
         <div class="universal-drop" id="dropZoneMain" onclick="document.getElementById('multiFileInput').click()">
-          <div style="font-size:15.5px;font-weight:800;margin-bottom:5px;">Kéo thả cùng lúc tất cả file Excel (4 file KM/BOM + Kho lkien)</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Kéo thả cùng lúc tất cả file Excel</div>
           <div style="color:var(--text-muted);font-size:12px;">
-            Tự động nhận diện từng loại file theo cột chuẩn, loại bỏ dòng tổng kết cuối sheet &amp; loại bỏ CTKM kênh sỉ.
+            Tự động nhận diện từng loại file theo cột chuẩn, loại bỏ dòng tổng kết cuối sheet &amp; CTKM kênh sỉ.
           </div>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:18px;">
+      <div class="grid-2">
         <div class="card">
           <div class="card-header">
             <span class="card-title">1. Cấu hình Chuẩn BOM (<code>Combo V1_2.xls</code>)</span>
@@ -950,7 +993,7 @@
           <p class="card-sub">Cột chuẩn: <code>Mã hàng</code>, <code>Tên hàng</code>, <code>Mã hàng TP</code>, <code>Tên hàng TP</code>, <code>SL TP</code>, <code>Giá bán lẻ TP</code>, <code>Tổng tiền combo</code></p>
           <div style="margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span style="font-size:11.5px;font-family:var(--mono);" id="metaSlotCombos">-</span>
-            <label class="btn">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'COMBO_BOM')"></label>
+            <label class="btn btn-xs">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'COMBO_BOM')"></label>
           </div>
         </div>
 
@@ -962,7 +1005,7 @@
           <p class="card-sub">Cột chuẩn: <code>Mã CTKM</code>, <code>Tên CTKM</code>, <code>Mã hàng</code>, <code>Mã hàng tặng</code> (<code>Ck.Ban.*</code>), <code>Giá bán lẻ MH tặng</code></p>
           <div style="margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span style="font-size:11.5px;font-family:var(--mono);" id="metaSlotPromos">-</span>
-            <label class="btn">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KM_MH')"></label>
+            <label class="btn btn-xs">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KM_MH')"></label>
           </div>
         </div>
 
@@ -974,7 +1017,7 @@
           <p class="card-sub">Cột chuẩn: <code>Mã CTKM</code>, <code>từ DS</code>, <code>Đến DS</code>, <code>CK%</code>, <code>CK tiền</code>, <code>%Chiết khấu cho tất cả đơn hàng</code></p>
           <div style="margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span style="font-size:11.5px;font-family:var(--mono);" id="metaSlotOrder">-</span>
-            <label class="btn">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KM_DH')"></label>
+            <label class="btn btn-xs">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KM_DH')"></label>
           </div>
         </div>
 
@@ -986,7 +1029,7 @@
           <p class="card-sub">Cột chuẩn: <code>Mã CTKM</code>, <code>Nhóm hàng</code>, <code>Từ DS</code>, <code>Từ SL</code>, <code>Mã hàng tặng</code>, <code>Giá bán lẻ MH tặng</code></p>
           <div style="margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span style="font-size:11.5px;font-family:var(--mono);" id="metaSlotGroup">-</span>
-            <label class="btn">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KM_NH')"></label>
+            <label class="btn btn-xs">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KM_NH')"></label>
           </div>
         </div>
 
@@ -995,10 +1038,10 @@
             <span class="card-title">5. Tồn kho &amp; Giá bán lẻ Live (<code>Kho lkien.xlsx</code>)</span>
             <span class="badge badge-green" id="stSlotInv">Đã nhúng</span>
           </div>
-          <p class="card-sub">Cột chuẩn: <code>Kho</code>, <code>Mã hàng</code>, <code>Tên hàng</code>, <code>Số lượng</code>, <code>SL đã đặt trên SO</code>, <code>Giá bán lẻ</code> • Dùng cho Gợi ý theo Giá/Tồn kho, Đổi linh kiện tương đương &amp; Build 7 món</p>
+          <p class="card-sub">Cột chuẩn: <code>Kho</code>, <code>Mã hàng</code>, <code>Tên hàng</code>, <code>Số lượng</code>, <code>SL đã đặt trên SO</code>, <code>Giá bán lẻ</code></p>
           <div style="margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span style="font-size:11.5px;font-family:var(--mono);" id="metaSlotInv">-</span>
-            <label class="btn">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KHO_LK')"></label>
+            <label class="btn btn-xs">Chọn file<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="handleFiles(event.target.files, 'KHO_LK')"></label>
           </div>
         </div>
       </div>
@@ -1006,7 +1049,7 @@
       <div class="card" style="display:flex;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <div class="card-title">Đóng gói &amp; Đẩy lên GitHub Pages (1 file HTML duy nhất)</div>
-          <div class="card-sub">Sau khi import file Excel mới trên máy, bấm <b>Xuất index.html mới</b> để nhúng toàn bộ data vào file HTML rồi commit lên GitHub cho toàn bộ Sales sử dụng.</div>
+          <div class="card-sub">Sau khi import file Excel mới trên máy, bấm <b>Xuất index.html mới</b> để nhúng toàn bộ data vào file HTML rồi commit lên GitHub.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-green" onclick="exportUpdatedHtml()">Xuất index.html mới (GitHub Pages)</button>
@@ -1043,8 +1086,16 @@ function openDB() {
   });
 }
 
+let EMBEDDED_FP = '';
+function fingerprintText(t) {
+  let h = 5381;
+  for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+  return t.length + ':' + (h >>> 0).toString(36);
+}
+
 async function idbSave(data) {
   try {
+    data._baseFp = EMBEDDED_FP; // dấu vân tay của file index.html tại thời điểm lưu
     const db = await openDB();
     return new Promise((resolve, reject) => {
       const tx = db.transaction('kv', 'readwrite');
@@ -1090,6 +1141,28 @@ function isWholesalePromo(tenct, mota) {
   return lines.some(l => !/không|ngoại\s*trừ|trừ\s/i.test(l) && WHOLESALE_RE.test(l));
 }
 
+// Combo MB.* chỉ có trong file V2 Mặt hàng (không có trong file Combo): dựng từ tên hàng của dòng CTKM
+function deriveV2Combos(d) {
+  const have = new Set((d.combos || []).map(c => String(c.sku).toUpperCase()));
+  const add = [];
+  for (const p of (d.promos || [])) {
+    const sku = String(p.sku || '').trim(), u = sku.toUpperCase();
+    if (!u.startsWith('MB.') || have.has(u)) continue;
+    const title = String(p.ten_mh || '').trim();
+    if (!title) continue;
+    have.add(u);
+    const ri = parseRAM(title);
+    add.push({
+      sku, title, group: detectComboGroupJS(sku, title),
+      cpu: parseCPU(title), vga: parseVGA(title),
+      ram_gb: ri.ramGB, ram_type: ri.ramType, ssd_gb: parseSSD(title), chipset: parseChipset(title),
+      wifi: /\b(WIFI|WI-FI|WF)\b/i.test(title) || u.endsWith('.W'),
+      price: 0, stopped: false, source: 'V2 Mặt hàng', bom: []
+    });
+  }
+  if (add.length) d.combos = d.combos.concat(add);
+}
+
 function sanitizeMasterData(d) {
   d.combos = Array.isArray(d.combos) ? d.combos : [];
   d.promos = (Array.isArray(d.promos) ? d.promos : []).filter(p => p.tenct?.toLowerCase() !== 'test' && !isWholesalePromo(p.tenct, p.mota));
@@ -1100,6 +1173,7 @@ function sanitizeMasterData(d) {
   if (!d.inventory.items || typeof d.inventory.items !== 'object') d.inventory.items = {};
   d.meta = d.meta || {};
   pruneStalePromos(d);
+  deriveV2Combos(d);
   return d;
 }
 
@@ -1178,6 +1252,7 @@ async function bootApp() {
   let embedded = null;
   try {
     const raw = document.getElementById('embeddedMasterData').textContent;
+    EMBEDDED_FP = fingerprintText(raw);
     embedded = sanitizeMasterData(unpackMasterData(JSON.parse(raw)));
   } catch (e) {
     document.getElementById('dataStatusPill').textContent = 'Lỗi đọc data nhúng: ' + e.message;
@@ -1187,7 +1262,9 @@ async function bootApp() {
   // Bản nào cập nhật mới hơn thì dùng bản đó: file index.html mới đẩy lên GitHub sẽ thay bản import cũ trong trình duyệt
   const countTangSku = arr => (arr || []).filter(p => p && p.tang_sku).length;
   const hasBroken7Part = arr => (arr || []).some(p => p && CPU_7PART_RE.test(p.tenct || '')) && !(arr || []).some(p => p && CPU_7PART_RE.test(p.tenct || '') && p.tang_sku);
-  if (hasLocal && (!embedded || latestMetaTime(localSaved) > latestMetaTime(embedded))) {
+  // Dữ liệu import cũ được lưu khi file index.html còn là bản khác -> file mới (đã cập nhật) phải thắng
+  const fileChanged = !!(hasLocal && embedded && localSaved._baseFp && localSaved._baseFp !== EMBEDDED_FP);
+  if (hasLocal && !fileChanged && (!embedded || latestMetaTime(localSaved) > latestMetaTime(embedded))) {
     let healed = false;
     if (embedded && embedded.promos && countTangSku(embedded.promos) > 50 && (countTangSku(localSaved.promos) < 20 || hasBroken7Part(localSaved.promos))) {
       localSaved.promos = embedded.promos;
@@ -1207,7 +1284,7 @@ async function bootApp() {
   } else if (embedded) {
     if (hasLocal) await idbClear();
     MASTER_DATA = embedded;
-    updateAllStatusUI(hasLocal ? 'GitHub / Nhúng sẵn (mới hơn bản local)' : 'GitHub / Nhúng sẵn');
+    updateAllStatusUI(hasLocal ? (fileChanged ? 'GitHub / Nhúng sẵn (file mới đã thay bản import cũ)' : 'GitHub / Nhúng sẵn (mới hơn bản local)') : 'GitHub / Nhúng sẵn');
   }
 }
 
@@ -1294,6 +1371,16 @@ function formatVND(num) {
   return Math.round(Number(num)).toLocaleString('vi-VN') + ' đ';
 }
 
+function cleanProductTitle(raw) {
+  let s = String(raw || '').trim();
+  s = s.replace(/^(?:[0-9A-Za-z]{1,2}\.)+(?:Mới|Cũ|Demo|HH|Cb|CB)\.(?:\([A-Za-z]+\)\.)?(?:Cb\.|CB\.|Hh\.|HH\.)?/i, '');
+  s = s.replace(/^\(?(?:Cb|CB|Hh|HH)\)?[\.\s]+/i, '');
+  s = s.replace(/\s*\((?:Ean|EAN|Upc|UPC|Sn|SN)\s*[^)]*\)/gi, '');
+  s = s.replace(/\s*\(Bảo Hành Đổi Trong 1 Giờ(?:\s+Trong Máy Bộ Star)?\)/gi, '');
+  s = s.replace(/\s*\(M\)\s*$/g, '');
+  return s.replace(/\s+/g, ' ').trim() || String(raw || '');
+}
+
 function parseCPU(text) {
   const t = String(text || '').toUpperCase().replace(/[\\/]/g, ' ');
   let m = t.match(/(?:IU|CORE\s*U(?:L)?TRA\s*|U(?:L)?TRA\s*)(5|7|9)?[\s.\-]*(\d{3}(?:KF|K|F|PL)?)/);
@@ -1335,12 +1422,15 @@ function parseVGA(text) {
     const vram = m[4] ? ` ${m[4]}GB` : '';
     return `${m[1]} ${m[2]}${suf}${vram}`;
   }
-  m = t.match(/\bV\.(\d{4})(TI|S)?(?:\.(\d{1,2})G)?\b/);
+  m = t.match(/\bV\.(GT)?(\d{3,4})(TI|SP|S)?(?:\.(\d{1,2})G)?\b/);
   if (m) {
-    const fam = /^(10|16)/.test(m[1]) ? 'GTX' : 'RTX';
-    const suf = m[2] === 'TI' ? ' Ti' : (m[2] === 'S' ? ' Super' : '');
-    const vram = m[3] ? ` ${m[3]}GB` : '';
-    return `${fam} ${m[1]}${suf}${vram}`;
+    const n = m[2];
+    let fam = 'RTX';
+    if (m[1] || n.length === 3 || n === '1030') fam = 'GT';
+    else if (/^(10|16)/.test(n)) fam = 'GTX';
+    const suf = m[3] === 'TI' ? ' Ti' : ((m[3] === 'SP' || m[3] === 'S') ? ' Super' : '');
+    const vram = m[4] ? ` ${m[4]}GB` : '';
+    return `${fam} ${n}${suf}${vram}`;
   }
   m = t.match(/(?:\bV\.)?\bRX[\s.]*(\d{3,4})\s*(XT|XTX)?(?:\.(\d{1,2})G|\s*(\d{1,2})\s*GB?)?\b/);
   if (m) {
@@ -1371,23 +1461,38 @@ function parseCpuRank(c) {
   return null;
 }
 
+// Đời nào đi với đời đó: i-series cùng đời (10 với 10, 12 với 12...), Core Ultra chỉ đi với Core Ultra, Ryzen cùng đời.
 function cpuRelation(buildCpu, comboCpu) {
   if (cpuEquivKey(buildCpu) === cpuEquivKey(comboCpu)) return 'eq';
   const a = parseCpuRank(buildCpu), b = parseCpuRank(comboCpu);
-  if (!a || !b) return null;
-  if ((a.series === 'RYZEN') !== (b.series === 'RYZEN')) return null;
+  if (!a || !b || a.series !== b.series) return null;
+  if (a.series !== 'ULTRA' && Math.floor(a.model / 1000) !== Math.floor(b.model / 1000)) return null;
   if (a.tier < b.tier) return null;
-  if (a.series === 'ULTRA' && b.series === 'I') return 'up';
-  if (a.series === 'I' && b.series === 'ULTRA') return null;
   if (a.tier === b.tier) return a.model > b.model ? 'up' : null;
   return a.model >= b.model ? 'up' : null;
 }
 
 function parseVgaRank(v) {
-  const m = String(v || '').toUpperCase().match(/^(RTX|GTX|RX)\s*(\d{3,4})\s*(TI|SUPER|XT)?/);
+  const m = String(v || '').toUpperCase().match(/^(RTX|GTX|GT|RX)\s*(\d{3,4})\s*(TI|SUPER|XT)?/);
   if (!m) return null;
   const n = +m[2], isAmd = m[1] === 'RX';
-  return { brand: isAmd ? 'AMD' : 'NV', fam: m[1] === 'GTX' ? 0 : 1, num: n, gen: isAmd ? 0 : Math.floor(n / 1000), tier: isAmd ? n : n % 1000, suf: { TI: 2, SUPER: 1, XT: 1 }[m[3]] || 0 };
+  return { brand: isAmd ? 'AMD' : 'NV', fam: m[1] === 'GT' ? -1 : (m[1] === 'GTX' ? 0 : 1), num: n, gen: isAmd ? 0 : Math.floor(n / 1000), tier: isAmd ? n : n % 1000, suf: { TI: 2, SUPER: 1, XT: 1 }[m[3]] || 0 };
+}
+
+// PC Gaming tối thiểu RTX 3050 hoặc RX 6500 XT; VGA thấp hơn (GT/GTX, RTX 20xx, RX 6400 trở xuống) không tính là Gaming
+function isWeakVga(v) {
+  const r = parseVgaRank(v);
+  if (!r) return false;
+  if (r.brand === 'NV') return r.fam < 1 || r.gen < 3;
+  return r.num < 6500;
+}
+// VGA yếu chỉ được xem là "PC văn phòng nâng cấp thêm VGA" khi CPU có iGPU: Intel không hậu tố F, AMD dưới AM5
+function canOfficeUpgradeCpu(cpu) {
+  const t = String(cpu || '').toUpperCase();
+  if (/^(I[3579]-|ULTRA)/.test(t)) return !/F$/.test(t);
+  const r = parseCpuRank(cpu);
+  if (r && r.series === 'RYZEN') return Math.floor(r.model / 1000) < 7;
+  return false;
 }
 
 function vgaRelation(buildVga, comboVga) {
@@ -1683,9 +1788,12 @@ function evaluateComboMatch(build, combo) {
   const buildVgaBase = normalizeVGABase(build.vga);
   const comboVgaBase = normalizeVGABase(combo.vga);
   if (!buildVgaBase && comboVgaBase) return null;
-  if (buildVgaBase && !comboVgaBase) return null;
   let vgaRel = 'eq';
-  if (buildVgaBase && comboVgaBase && buildVgaBase !== comboVgaBase) {
+  if (buildVgaBase && !comboVgaBase) {
+    // VGA yếu (dưới RTX 3050 / RX 6500 XT) không phải PC Gaming: coi như PC văn phòng được thêm VGA
+    if (!(isWeakVga(buildVgaBase) && canOfficeUpgradeCpu(build.cpu))) return null;
+    vgaRel = 'up';
+  } else if (buildVgaBase && comboVgaBase && buildVgaBase !== comboVgaBase) {
     vgaRel = vgaRelation(buildVgaBase, comboVgaBase);
     if (!vgaRel) return null;
   }
@@ -1700,7 +1808,7 @@ function evaluateComboMatch(build, combo) {
   const upDims = new Set();
 
   if (cpuRel === 'up') { diffs.push(`Nâng CPU: ${combo.cpu} → ${build.cpu}`); upDims.add('cpu'); score += 6; }
-  if (vgaRel === 'up') { diffs.push(`Nâng VGA: ${combo.vga} → ${build.vga}`); upDims.add('vga'); score += 6; }
+  if (vgaRel === 'up') { diffs.push(combo.vga ? `Nâng VGA: ${combo.vga} → ${build.vga}` : `Thêm VGA ${build.vga} (nâng từ PC văn phòng)`); upDims.add('vga'); score += 6; }
 
   if (build.ramType && combo.ram_type && build.ramType !== combo.ram_type) {
     if (build.ramType === 'DDR5' && combo.ram_type === 'DDR4') {
@@ -1751,23 +1859,27 @@ function renderAnalysis() {
   const specCard = document.getElementById('specCard');
   const resultCard = document.getElementById('resultCard');
 
+  const emptyEl = document.getElementById('checkerEmptyState');
   if (!build || !build.hasAnyQuery) {
     specCard.style.display = 'none';
     resultCard.style.display = 'none';
+    if (emptyEl) emptyEl.style.display = 'block';
     return;
   }
 
+  if (emptyEl) emptyEl.style.display = 'none';
   specCard.style.display = 'block';
   resultCard.style.display = 'block';
 
-  document.getElementById('partCountBadge').textContent = build.items.length > 0 ? `${build.items.length} dòng SKU` : 'Tìm theo từ khoá';
+  document.getElementById('partCountBadge').textContent = build.items.length > 0 ? `${build.items.length} dòng SKU` : 'Tìm từ khoá';
   document.getElementById('specGrid').innerHTML = `
-    <div class="spec-box"><div class="spec-label">CPU</div><div class="spec-value">${build.cpu || (build.directMBList.length ? 'Theo mã MB' : 'Chưa rõ')}</div><div class="spec-sub">${build.is7PartBuild ? 'Đủ 7 món build PC' : 'Không phân biệt Box/Tray'}</div></div>
-    <div class="spec-box"><div class="spec-label">VGA</div><div class="spec-value">${build.vga || 'Onboard / iGPU'}</div><div class="spec-sub">${build.vga ? 'Khớp theo GPU' : 'Đồ hoạ tích hợp'}</div></div>
-    <div class="spec-box"><div class="spec-label">RAM</div><div class="spec-value">${build.ramGB ? build.ramGB + 'GB' : 'Chưa rõ'} ${build.ramType}</div><div class="spec-sub">${build.ramType || 'Tự nhận diện'}</div></div>
-    <div class="spec-box"><div class="spec-label">SSD</div><div class="spec-value">${formatCapacity(build.ssdGB)}</div><div class="spec-sub">Dung lượng chuẩn</div></div>
-    <div class="spec-box"><div class="spec-label">Mainboard</div><div class="spec-value">${build.chipset || 'Chưa rõ'} ${build.wifi ? '(Wi-Fi)' : ''}</div><div class="spec-sub">${build.coreOther.length ? build.coreOther.join(', ') : 'Case / Nguồn / Tản'}</div></div>
-    <div class="spec-box"><div class="spec-label">Màn hình &amp; PK</div><div class="spec-value">${build.peripherals.length} món rời</div><div class="spec-sub" title="${escapeHtmlAttr(build.peripherals.join(', '))}">${build.peripherals.length ? build.peripherals.join(', ') : 'Không có phụ kiện'}</div></div>
+    <div class="spec-tag"><span>CPU</span><strong>${build.cpu || (build.directMBList.length ? 'Theo mã MB' : 'Chưa rõ')}</strong></div>
+    <div class="spec-tag"><span>VGA</span><strong>${build.vga || 'Onboard'}</strong></div>
+    <div class="spec-tag"><span>RAM</span><strong>${build.ramGB ? build.ramGB + 'GB ' + build.ramType : 'Chưa rõ'}</strong></div>
+    <div class="spec-tag"><span>SSD</span><strong>${formatCapacity(build.ssdGB)}</strong></div>
+    ${build.chipset ? `<div class="spec-tag"><span>Main</span><strong>${build.chipset}${build.wifi ? ' Wi-Fi' : ''}</strong></div>` : (build.wifi ? `<div class="spec-tag"><span>Mạng</span><strong>Wi-Fi</strong></div>` : '')}
+    ${build.peripherals.length ? `<div class="spec-tag"><span>Đồ rời</span><strong>${build.peripherals.length} món (${escapeHtmlAttr(build.peripherals.join(', '))})</strong></div>` : ''}
+    ${build.is7PartBuild ? `<div class="spec-tag" style="border-color:var(--green);"><span style="color:var(--green);">Build</span><strong>Đủ 7 món</strong></div>` : ''}
   `;
 
   const detailsEl = document.getElementById('parsedItemsDetails');
@@ -1872,12 +1984,19 @@ function renderComboCard(m) {
     }
   }
 
-  const ckQuickBox = allCkItems.length > 0 ? `
-    <div class="ck-highlight-box">
-      <div style="font-size:11.5px;font-weight:700;color:var(--blue);text-transform:uppercase;">Gợi ý mã chiết khấu (<code>Ck.Ban.*</code>) cho mã <code>${combo.sku}</code>:</div>
+  const totalSave = primaryDiscount + otherDiscount;
+  const finalEst = combo.price > 0 && totalSave > 0 ? Math.max(0, combo.price - totalSave) : 0;
+
+  const ckSummaryStrip = (allCkItems.length > 0 || totalSave > 0) ? `
+    <div class="ck-summary-strip">
       <div class="ck-pill-list">
-        ${allCkItems.map(c => `<div class="ck-pill-item"><span class="ck-code">${c.code}</span><span class="discount-amt">-${formatVND(c.amount)}</span><span style="font-size:10.5px;color:var(--text-muted);">${c.kind === 'pc' ? 'CTKM PC' : 'Ưu đãi khác'}</span></div>`).join('')}
+        ${allCkItems.map(c => `<div class="ck-pill-item"><span class="ck-code" style="cursor:pointer;" title="Bấm để copy mã CK" data-copy="${escapeHtmlAttr(c.code)}" onclick="copyText(this.dataset.copy)">${c.code}</span><span class="discount-amt">-${formatVND(c.amount)}</span></div>`).join('')}
       </div>
+      ${totalSave > 0 ? `
+        <div style="display:flex;align-items:baseline;gap:8px;margin-left:auto;">
+          <span style="font-size:12px;color:var(--text-muted);">Tổng giảm:</span>
+          <span style="font-size:15px;font-weight:800;color:var(--red);font-family:var(--mono);">-${formatVND(primaryDiscount || totalSave)}${primaryDiscount > 0 && otherDiscount > 0 ? ` (+${formatVND(otherDiscount)})` : ''}</span>
+        </div>` : ''}
     </div>` : '';
 
   const activePc = promos.filter(p => p.kind === 'pc' && p.active);
@@ -1885,55 +2004,54 @@ function renderComboCard(m) {
   if (activePc.length >= 2) {
     const sumOf = p => p.ck_rows.reduce((a, c) => a + (c.amount || 0), 0);
     const best = activePc.reduce((a, b) => (sumOf(b) > sumOf(a) ? b : a));
-    pcWarn = `<div style="font-size:12px;color:var(--amber);background:var(--amber-soft);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin:6px 0;">⚠️ Có ${activePc.length} CTKM PC cho mã này, các CTKM PC <b>không áp dụng đồng thời</b> — chọn 1. Gợi ý chương trình giảm cao nhất: <b>${escapeHtmlAttr(best.tenct)}</b> (-${formatVND(sumOf(best))}).</div>`;
+    pcWarn = `<div style="font-size:12px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:6px 10px;margin:8px 0;">Có ${activePc.length} CTKM PC (không cộng dồn) — Gợi ý mức giảm cao nhất: <b>${escapeHtmlAttr(best.tenct)}</b> (-${formatVND(sumOf(best))}).</div>`;
   }
   let promoHtml = '';
   if (promos.length > 0) {
     const rows = promos.map(p => {
-      const statusBadge = p.active ? `<span class="badge badge-green">Còn hiệu lực</span>` : `<span class="badge badge-red">Hết hạn (${p.to})</span>`;
+      const statusBadge = p.active ? `<span class="badge badge-green">Hiệu lực</span>` : `<span class="badge badge-red">Hết hạn (${p.to})</span>`;
       const ckHtml = p.ck_rows.length > 0
-        ? p.ck_rows.map(c => `<div style="margin-bottom:3px;"><span class="ck-code">${c.code}</span> <span class="discount-amt">-${formatVND(c.amount)}</span></div>`).join('')
+        ? p.ck_rows.map(c => `<div style="margin-bottom:2px;"><span class="ck-code">${c.code}</span> <span class="discount-amt">-${formatVND(c.amount)}</span></div>`).join('')
         : (p.gia_km > 0 ? `<span class="discount-amt">Giá KM: ${formatVND(p.gia_km)}</span>` : `<span style="color:var(--text-muted);">Tặng quà / Giá gói</span>`);
-      const giftHtml = p.gifts.length > 0 ? p.gifts.map(g => `<div style="font-size:11.5px;color:var(--green);margin-top:2px;">Quà: <code>${g.code}</code> (${g.name.slice(0, 48)})</div>`).join('') : '';
+      const giftHtml = p.gifts.length > 0 ? p.gifts.map(g => `<div style="font-size:11.5px;color:var(--green);margin-top:2px;">Quà: <code>${g.code}</code> (${cleanProductTitle(g.name).slice(0, 48)})</div>`).join('') : '';
       return `<tr>
-        <td><strong>${p.tenct}</strong> ${p.kind === 'pc' ? `<span class="badge badge-amber">CTKM PC — không cộng dồn CTKM PC khác</span>` : `<span class="badge badge-blue">Ưu đãi khác — cộng được với CTKM PC</span>`}<br/>
+        <td><strong>${p.tenct}</strong> ${p.kind === 'pc' ? `<span class="badge badge-amber">CTKM PC</span>` : `<span class="badge badge-blue">Ưu đãi kèm</span>`}<br/>
         <span style="font-size:11px;color:var(--text-muted);">Mã: <code>${p.mact}</code> • Hạn: <b>${p.to || 'Không giới hạn'}</b> ${p.min_qty > 1 ? `• SL ≥ ${p.min_qty}` : ''}</span></td>
         <td>${ckHtml}${giftHtml}</td>
-        <td style="width:115px;">${statusBadge}</td>
+        <td style="width:95px;">${statusBadge}</td>
       </tr>`;
     }).join('');
-    promoHtml = pcWarn + `<div class="table-wrap" style="max-height:240px;"><table><thead><tr><th>Chương trình khuyến mãi (Loại 1: Mặt hàng)</th><th>Mã CK &amp; Tiền giảm / Quà</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    promoHtml = pcWarn + `<div class="table-wrap" style="max-height:220px;margin-top:8px;"><table><thead><tr><th>Chương trình khuyến mãi</th><th>Mã CK &amp; Tiền giảm</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
   const bomHtml = combo.bom && combo.bom.length > 0 ? `
     <details style="margin-top:10px;border-top:1px dashed var(--border);padding-top:8px;">
-      <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--blue);">Xem cấu hình linh kiện tham chiếu trong BOM (${combo.bom.length} món — Đổi hãng tương đương hợp lệ)</summary>
-      <div class="table-wrap" style="margin-top:8px;max-height:240px;">
-        <table><thead><tr><th>Mã linh kiện TP</th><th>Tên hàng</th><th class="num">SL</th><th class="num">Tồn TP</th><th class="num">Giá lẻ</th></tr></thead>
-        <tbody>${combo.bom.map(b => `<tr><td><code>${b.sku}</code></td><td>${b.name}</td><td class="num">${b.qty}</td><td class="num">${b.stock !== undefined ? b.stock : '-'}</td><td class="num">${b.price ? formatVND(b.price) : '-'}</td></tr>`).join('')}</tbody></table>
+      <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--text-muted);">Xem BOM linh kiện (${combo.bom.length} món)</summary>
+      <div class="table-wrap" style="margin-top:8px;max-height:220px;">
+        <table><thead><tr><th>Mã linh kiện</th><th>Tên hàng</th><th class="num">SL</th><th class="num">Tồn</th><th class="num">Giá lẻ</th></tr></thead>
+        <tbody>${combo.bom.map(b => `<tr><td><code>${b.sku}</code></td><td>${cleanProductTitle(b.name)}</td><td class="num">${b.qty}</td><td class="num">${b.stock !== undefined ? b.stock : '-'}</td><td class="num">${b.price ? formatVND(b.price) : '-'}</td></tr>`).join('')}</tbody></table>
       </div>
     </details>` : '';
 
   return `
     <div class="combo-card ${evalRes.tier}">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-          <span class="combo-sku">${combo.sku}</span>
-          <button type="button" class="btn btn-xs btn-primary" data-copy="${escapeHtmlAttr(combo.sku)}" onclick="copyText(this.dataset.copy)">Copy mã MB</button>
-          <span class="badge ${evalRes.badgeClass}">${evalRes.badgeText}</span>
-          <span class="badge badge-purple">${combo.group || 'PC Combo'}</span>
+      <div class="card-top-row">
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:5px;">
+            <span class="combo-sku">${combo.sku}</span>
+            <button type="button" class="btn btn-xs btn-primary" data-copy="${escapeHtmlAttr(combo.sku)}" onclick="copyText(this.dataset.copy)">Copy MB</button>
+            <span class="badge ${evalRes.badgeClass}">${evalRes.badgeText}</span>
+          </div>
+          <div style="font-weight:600;font-size:13.5px;color:var(--text-main);">${escapeHtmlAttr(cleanProductTitle(combo.title))}</div>
         </div>
-        ${combo.price > 0 ? `<span style="font-size:13px;">Giá chuẩn: <b>${formatVND(combo.price)}</b></span>` : ''}
+        ${combo.price > 0 ? `
+          <div class="advisor-price-col">
+            ${finalEst > 0 ? `<div class="price-old">${formatVND(combo.price)}</div><div class="price-net">${formatVND(finalEst)}</div>` : `<div style="font-size:15px;font-weight:700;font-family:var(--mono);">${formatVND(combo.price)}</div>`}
+          </div>` : ''}
       </div>
-      <div style="font-size:13px;margin-bottom:6px;">${combo.title}</div>
-      <div style="font-size:12px;padding:6px 10px;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-subtle);margin-bottom:8px;">${evalRes.note}</div>
-      ${ckQuickBox}
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">${evalRes.note}</div>
+      ${ckSummaryStrip}
       ${promoHtml}
-      ${(primaryDiscount > 0 || otherDiscount > 0) ? `
-        <div class="total-discount-bar">
-          <span style="font-size:12.5px;font-weight:700;">Tổng giảm tiền trực tiếp gợi ý:</span>
-          <span style="font-size:15.5px;font-weight:800;color:var(--red);font-family:var(--mono);">${primaryDiscount > 0 ? '-' + formatVND(primaryDiscount) : '—'}${otherDiscount > 0 ? ` (+${formatVND(otherDiscount)} ưu đãi khác)` : ''}</span>
-        </div>` : ''}
       ${bomHtml}
     </div>`;
 }
@@ -2038,7 +2156,7 @@ function renderType3GroupPromos(build, matches, onlyActivePromo) {
   const BUNDLE_RE = /mua\s*kèm|kèm\s*pc/i;
   const pcKinds = new Map(); // 'gaming' | 'office' -> các mã MB khớp
   for (const m of matches) {
-    const k = m.combo.vga ? 'gaming' : 'office';
+    const k = (m.combo.vga && !isWeakVga(normalizeVGABase(m.combo.vga))) ? 'gaming' : 'office';
     if (!pcKinds.has(k)) pcKinds.set(k, []);
     pcKinds.get(k).push(m.combo.sku);
   }
@@ -2203,13 +2321,15 @@ async function handleFiles(fileList, forcedType) {
           if (/^SS\./i.test(tpSku)) { const ss = parseSSD(tpSku + ' ' + tpName); if (ss > 0) c._ssd.push(ss * sl); }
         }
       }
+      // Giữ lại các combo chỉ có trong V2 (file Combo không có) khi nạp lại file Combo
+      const keepDerived = (MASTER_DATA.combos || []).filter(c => c.source === 'V2 Mặt hàng' && !map.has(String(c.sku).toUpperCase()));
       MASTER_DATA.combos = Array.from(map.values()).map(c => {
         if (c.ram_gb === 0 && c._ram.length) c.ram_gb = c._ram[0];
         if (c.ssd_gb === 0 && c._ssd.length) c.ssd_gb = c._ssd[0];
         if (c.price === 0 && c._sum > 0) c.price = c._sum;
         delete c._ram; delete c._ssd; delete c._sum;
         return c;
-      });
+      }).concat(keepDerived);
       MASTER_DATA.meta.combos = { version: ((MASTER_DATA.meta.combos?.version || 0) + 1), updatedAt: nowIso, file: file.name };
       updatedCount++;
     } else if (schema === 'KM_MH') {
@@ -2372,6 +2492,8 @@ function exportUpdatedHtml() {
   if (sc) sc.style.display = 'none';
   const rc = docClone.querySelector('#resultCard');
   if (rc) rc.style.display = 'none';
+  const ce = docClone.querySelector('#checkerEmptyState');
+  if (ce) ce.style.display = 'block';
   const br = docClone.querySelector('#budgetResults');
   if (br) br.innerHTML = '';
   const nr = docClone.querySelector('#needsResults');
@@ -2415,7 +2537,7 @@ const VIEW_META = {
 function switchView(viewId) {
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
   document.getElementById('view-' + viewId).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewId));
+  document.querySelectorAll('.nav-item, .mobile-tab-btn').forEach(n => n.classList.toggle('active', n.dataset.view === viewId));
   if (VIEW_META[viewId]) {
     document.getElementById('viewTitle').textContent = VIEW_META[viewId][0];
     document.getElementById('viewDesc').textContent = VIEW_META[viewId][1];
@@ -2433,6 +2555,8 @@ function clearAll() {
   document.getElementById('skuInput').value = '';
   document.getElementById('specCard').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
+  const emptyEl = document.getElementById('checkerEmptyState');
+  if (emptyEl) emptyEl.style.display = 'block';
 }
 
 function loadSample(num) {
@@ -3176,7 +3300,7 @@ function renderAdvisorCard(entry, extraBadgeHtml = '', reasons = []) {
           <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--purple);">Xem chi tiết ${entry.parts.length} linh kiện đang có sẵn trong kho</summary>
           <div class="table-wrap" style="margin-top:6px;max-height:220px;">
             <table><thead><tr><th>Vai trò</th><th>Mã SKU</th><th>Tên linh kiện</th><th class="num">SL</th><th class="num">Tồn kho</th><th class="num">Giá lẻ</th></tr></thead>
-            <tbody>${entry.parts.map(p => `<tr><td><span class="badge badge-blue">${p.role}</span></td><td><code>${escapeHtmlAttr(p.sku)}</code></td><td>${escapeHtmlAttr(p.name)}</td><td class="num">${p.qty}</td><td class="num"><b>${p.st}</b></td><td class="num">${formatVND(p.price)}</td></tr>`).join('')}</tbody></table>
+            <tbody>${entry.parts.map(p => `<tr><td><span class="badge badge-blue">${p.role}</span></td><td><code>${escapeHtmlAttr(p.sku)}</code></td><td>${escapeHtmlAttr(cleanProductTitle(p.name))}</td><td class="num">${p.qty}</td><td class="num"><b>${p.st}</b></td><td class="num">${formatVND(p.price)}</td></tr>`).join('')}</tbody></table>
           </div>
         </details>
       </div>`;
@@ -3218,7 +3342,7 @@ function renderAdvisorCard(entry, extraBadgeHtml = '', reasons = []) {
       <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--blue);">Xem BOM ${inv.partDetails.length} linh kiện (${inv.hasLiveInv ? 'tồn thực tế từ Kho lkien' : 'tồn chuẩn BOM'})</summary>
       <div class="table-wrap" style="margin-top:6px;max-height:220px;">
         <table><thead><tr><th>Mã SKU TP</th><th>Tên hàng</th><th class="num">SL</th><th class="num">Tồn kho</th><th class="num">Giá lẻ</th></tr></thead>
-        <tbody>${inv.partDetails.map(b => `<tr><td><code>${escapeHtmlAttr(b.sku)}</code></td><td>${escapeHtmlAttr(b.name)}</td><td class="num">${b.qty}</td><td class="num" style="color:${b.liveStock >= b.qty ? 'var(--green)' : 'var(--red)'};font-weight:700;">${b.liveStock}</td><td class="num">${b.livePrice ? formatVND(b.livePrice) : '-'}</td></tr>`).join('')}</tbody></table>
+        <tbody>${inv.partDetails.map(b => `<tr><td><code>${escapeHtmlAttr(b.sku)}</code></td><td>${escapeHtmlAttr(cleanProductTitle(b.name))}</td><td class="num">${b.qty}</td><td class="num" style="color:${b.liveStock >= b.qty ? 'var(--green)' : 'var(--red)'};font-weight:700;">${b.liveStock}</td><td class="num">${b.livePrice ? formatVND(b.livePrice) : '-'}</td></tr>`).join('')}</tbody></table>
       </div>
     </details>` : '';
 
@@ -3234,7 +3358,7 @@ function renderAdvisorCard(entry, extraBadgeHtml = '', reasons = []) {
             ${dupNote}
             ${extraBadgeHtml}
           </div>
-          <div style="font-weight:600;font-size:13.5px;">${escapeHtmlAttr(combo.title)}</div>
+          <div style="font-weight:600;font-size:13.5px;">${escapeHtmlAttr(cleanProductTitle(combo.title))}</div>
           ${branchInfo}
         </div>
         <div class="advisor-price-col">
