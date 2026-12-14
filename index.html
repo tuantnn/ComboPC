@@ -249,21 +249,35 @@
     letter-spacing: 0.03em;
     text-transform: uppercase;
   }
+  .nav-pill-indicator {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 10px;
+    background: var(--bg-rail-active);
+    border: 1px solid var(--rail-active-border);
+    box-shadow: var(--rail-active-shadow);
+    opacity: 0;
+    will-change: top, left, width, height;
+  }
+  body.rail-collapsed .nav-pill-indicator { border-radius: 999px; }
+
   .nav-item {
     display: flex; align-items: center; justify-content: space-between;
     padding: 9px 11px; border-radius: 10px; font-size: 13px;
     color: var(--rail-text); cursor: pointer; font-weight: 500;
-    margin-bottom: 4px; transition: all 0.18s ease; user-select: none;
+    margin-bottom: 4px; transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease; user-select: none;
     border: 1px solid transparent;
     white-space: nowrap;
+    position: relative; z-index: 1;
   }
-  .nav-item:hover { background: var(--bg-rail-hover); color: var(--rail-text-strong); }
+  .nav-item:not(.active):hover { background: var(--bg-rail-hover); color: var(--rail-text-strong); }
   .nav-item.active {
-    background: var(--bg-rail-active);
-    border-color: var(--rail-active-border);
+    background: transparent;
+    border-color: transparent;
     color: var(--rail-text-active);
     font-weight: 600;
-    box-shadow: var(--rail-active-shadow);
+    box-shadow: none;
   }
   .nav-item .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .nav-ico { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; stroke-width: 1.9; }
@@ -432,9 +446,11 @@
     padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
     border: 1px solid var(--border); background: var(--bg-card-alt); color: var(--text-muted);
     cursor: pointer; white-space: nowrap;
+    position: relative; z-index: 1;
+    transition: color 0.16s ease, border-color 0.16s ease;
   }
   .mobile-tab-btn.active {
-    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    background: transparent; border-color: transparent; color: var(--accent);
   }
 
   /* FORM CONTROLS */
@@ -621,8 +637,10 @@
   }
   @media (max-width: 860px) {
     .sidebar { display: none; }
-    .main { margin-left: 0; }
-    .mobile-tabs { display: flex; }
+    .main { margin-left: 0; transition: none; }
+    .mobile-tabs { display: flex; padding: 7px 10px; gap: 5px; scrollbar-width: none; }
+    .mobile-tabs::-webkit-scrollbar { display: none; }
+    .mobile-tab-btn { padding: 5px 10px; font-size: 11.5px; }
     .grid-2, .grid-4 { grid-template-columns: 1fr; }
   }
 
@@ -949,24 +967,46 @@
   code { font-family: var(--mono); font-size: 11.5px; }
 
   /* FILTERS & PRESETS */
-  .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset-pills { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
   .preset-pill {
     padding: 5px 13px; border-radius: 99px; font-size: 12px; font-weight: 600;
     background: var(--bg-card-alt); border: 1px solid var(--border);
-    color: var(--text-muted); cursor: pointer; transition: all 0.15s; user-select: none;
+    color: var(--text-muted); cursor: pointer; transition: color 0.15s, border-color 0.15s; user-select: none;
+    position: relative; z-index: 1;
   }
   .preset-pill:hover { border-color: var(--border-glow); color: var(--text-main); }
   .preset-pill.active {
-    background: #eef0f3;
-    border-color: #cfd6e0;
+    background: transparent;
+    border-color: transparent;
     color: #111315;
     font-weight: 700;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    box-shadow: none;
   }
   [data-theme="dark"] .preset-pill.active {
+    background: transparent;
+    border-color: transparent;
+    color: #e8fc7e;
+    box-shadow: none;
+  }
+  .tab-pill-indicator {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 99px;
+    background: #eef0f3;
+    border: 1px solid #cfd6e0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    opacity: 0;
+    will-change: top, left, width, height;
+  }
+  [data-theme="dark"] .tab-pill-indicator {
     background: rgba(210, 248, 54, 0.16);
     border-color: rgba(210, 248, 54, 0.42);
-    color: #e8fc7e;
+    box-shadow: none;
+  }
+  .mobile-tabs > .tab-pill-indicator {
+    background: var(--accent-soft);
+    border-color: var(--accent);
     box-shadow: none;
   }
   .cpu-brand-pills {
@@ -1170,161 +1210,368 @@
     font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main);
   }
 
-  /* SYNC & EXPORT LOGIN GATE (Precision Dev-SaaS — Acid Lime & Obsidian/Alabaster) */
+  /* SYNC & EXPORT 9-DIGIT PIN GATE (Physics PIN Drop & Emerald Morph) */
   .ingest-auth-stage {
     min-height: calc(100vh - 170px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 46px 16px 32px;
-    background: radial-gradient(ellipse 55% 45% at 50% 28%, var(--accent-soft), transparent 72%);
+    padding: 24px 16px 36px;
     border-radius: var(--radius);
   }
-  .ingest-auth-card {
+  .sync-auth-card {
     position: relative;
     width: 100%;
-    max-width: 410px;
+    max-width: 380px;
+    margin: 40px auto;
+    border-radius: 24px;
+    padding: 28px;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 58px 30px 28px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+    transition: opacity 0.28s ease, transform 0.28s ease;
   }
-  [data-theme="dark"] .ingest-auth-card {
+  [data-theme="dark"] .sync-auth-card {
     background: #131519;
-    border-color: rgba(255, 255, 255, 0.11);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.60), 0 0 0 1px rgba(210, 248, 54, 0.08);
+    border-color: rgba(255, 255, 255, 0.10);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
-  .ingest-auth-avatar {
+  .sync-auth-card::before,
+  .sync-auth-card::after {
+    content: "";
     position: absolute;
-    top: -38px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    background: #111315;
-    border: 3px solid var(--bg-app);
-    box-shadow: 0 8px 24px rgba(17, 19, 21, 0.24), 0 0 0 1px var(--border-glow);
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    pointer-events: none;
+    border-radius: 99px;
+  }
+  .sync-auth-card::before {
+    top: 0;
+    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.65) 0%, rgba(210, 248, 54, 0.22) 45%, transparent 78%);
+  }
+  .sync-auth-card::after {
+    bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.45) 0%, var(--accent-soft) 50%, transparent 78%);
+  }
+  .sync-auth-card.is-leaving {
+    opacity: 0;
+    transform: scale(0.975) translateY(-4px);
+    pointer-events: none;
+  }
+  .sync-auth-card.is-shake {
+    animation: authShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  @keyframes authShake {
+    0%, 100% { transform: translateX(0); }
+    16% { transform: translateX(-8px); }
+    32% { transform: translateX(8px); }
+    48% { transform: translateX(-6px); }
+    64% { transform: translateX(6px); }
+    80% { transform: translateX(-3px); }
+  }
+  .sync-auth-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .sync-auth-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #111315 0%, #2a303c 100%);
+    color: #e4fb75;
+    box-shadow: 0 8px 20px rgba(17, 19, 21, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  [data-theme="dark"] .sync-auth-icon {
+    background: linear-gradient(135deg, rgba(210, 248, 54, 0.22) 0%, rgba(245, 158, 11, 0.16) 100%);
+    border: 1px solid rgba(210, 248, 54, 0.36);
     color: #d2f836;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(210, 248, 54, 0.14);
   }
-  [data-theme="dark"] .ingest-auth-avatar {
-    background: #0b0c0e;
-    border-color: #131519;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7), 0 0 0 1.5px rgba(210, 248, 54, 0.45);
-  }
-  .ingest-auth-title {
-    text-align: center;
+  .sync-auth-title {
     font-family: var(--font-display);
-    font-size: 17px;
+    font-size: 17.5px;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-main);
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
-  .ingest-auth-sub {
-    text-align: center;
+  .sync-auth-sub {
     font-size: 12px;
+    line-height: 1.45;
     color: var(--text-muted);
-    margin-bottom: 22px;
+    max-width: 280px;
   }
-  .ingest-input-group {
-    display: flex;
-    align-items: stretch;
-    border: 1px solid var(--border);
-    border-radius: 10px;
+
+  .sync-pin-box {
+    position: relative;
+    height: 48px;
+    border-radius: 12px;
     background: var(--bg-input);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
     overflow: hidden;
-    margin-bottom: 13px;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .ingest-input-group:focus-within {
+  .sync-pin-box:focus-within {
     border-color: var(--border-glow);
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
-  .ingest-input-ico {
-    width: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-card-alt);
-    border-right: 1px solid var(--border);
-    color: var(--text-muted);
-    flex-shrink: 0;
+  .sync-pin-box.is-error {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px var(--red-soft);
   }
-  .ingest-input-group input {
+  .sync-pin-box.is-success {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.20), 0 8px 24px -6px rgba(16, 185, 129, 0.48);
+  }
+  .sync-pin-glow {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -1px;
+    height: 12px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse at bottom center, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.22) 55%, transparent 80%);
+    transition: opacity 0.25s ease;
+    z-index: 1;
+  }
+  .sync-pin-box.is-success .sync-pin-glow {
+    opacity: 1;
+  }
+
+  .sync-pin-input {
+    width: 100%;
+    height: 48px !important;
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     background: transparent !important;
-    flex: 1;
-    height: 41px;
-    padding: 0 12px;
-    font-size: 13px;
+    padding: 0 86px 0 14px !important;
+    font-family: var(--mono) !important;
+    font-size: 16px !important;
+    font-weight: 600;
+    letter-spacing: 0.25em;
     color: var(--text-main);
+    position: relative;
+    z-index: 1;
+    outline: none;
   }
-  .ingest-pass-toggle {
-    background: transparent;
-    border: none;
+  .sync-pin-box.is-masked .sync-pin-input,
+  .sync-pin-box.is-dropping .sync-pin-input,
+  .sync-pin-box.is-success .sync-pin-input {
+    color: transparent;
+    caret-color: transparent;
+    -webkit-text-security: none;
+  }
+  .sync-pin-box.is-masked:focus-within:not(.is-dropping):not(.is-success) .pw-dots-layer::after {
+    content: "";
+    width: 1.5px;
+    height: 18px;
+    border-radius: 1px;
+    background: var(--text-main);
+    margin-left: 1px;
+    flex-shrink: 0;
+    animation: pwCaretBlink 1s steps(1) infinite;
+  }
+  @keyframes pwCaretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .sync-pin-box.is-masked .sync-pin-input::selection {
+    background: var(--accent-soft);
+    color: transparent;
+  }
+  .sync-pin-input::placeholder {
     color: var(--text-dim);
-    padding: 0 11px;
+    letter-spacing: 0.04em;
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+
+  .pw-dots-layer {
+    position: absolute;
+    inset: 0 86px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .sync-pin-box:not(.is-masked):not(.is-dropping):not(.is-success) .pw-dots-layer {
+    opacity: 0;
+  }
+  .pw-slot {
+    width: 13px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+  .pw-digit-char {
+    font-family: var(--mono);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1;
+    animation: digitPopIn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes digitPopIn {
+    0% { opacity: 0.35; transform: scale(0.72) translateY(2px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .pw-dot-char {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-main);
+    display: inline-block;
+  }
+  .pw-dot-char.is-pop {
+    animation: dotPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes dotPop {
+    0% { transform: scale(0.5); opacity: 0.4; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .pw-slot.is-dropping {
+    transform: translateY(20px) rotate(var(--drop-rot, 16deg));
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.24s ease;
+  }
+  .pw-slot.is-converge {
+    transform: translateX(var(--conv-x, 0px)) scale(0.4);
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .sync-pin-actions {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 3;
+  }
+  .sync-pin-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    padding: 2px 5px;
+    border-radius: 6px;
+    background: var(--bg-card-alt);
+  }
+  .sync-pin-box.is-success .sync-pin-count { display: none; }
+  .sync-eye-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.14s;
+    transition: color 0.14s, background-color 0.14s;
   }
-  .ingest-pass-toggle:hover { color: var(--text-main); }
-  .ingest-auth-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin: 4px 0 18px;
+  .sync-eye-btn:hover {
+    color: var(--text-main);
+    background: var(--bg-card-alt);
   }
-  .ingest-auth-meta label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .ingest-auth-meta input[type="checkbox"] {
-    accent-color: #111315;
-    width: 14px;
-    height: 14px;
-    cursor: pointer;
-  }
-  [data-theme="dark"] .ingest-auth-meta input[type="checkbox"] {
-    accent-color: #d2f836;
-  }
-  .ingest-auth-error {
+  .sync-pin-box.is-success .sync-eye-btn { display: none; }
+
+  .sync-check-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #10B981;
+    color: #FFFFFF;
     display: none;
-    margin-bottom: 14px;
-    padding: 8px 11px;
-    border-radius: 9px;
-    background: var(--red-soft);
-    border: 1px solid var(--red-border);
-    color: var(--red);
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
+  }
+  .sync-pin-box.is-success .sync-check-badge {
+    display: inline-flex;
+    animation: checkMorphPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes checkMorphPop {
+    0% { transform: scale(0); opacity: 0; }
+    65% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .sync-pin-status {
+    min-height: 20px;
+    margin: 10px 0 14px;
     font-size: 12px;
     font-weight: 600;
     text-align: center;
+    color: var(--text-muted);
+    transition: color 0.18s ease;
   }
-  .ingest-auth-error.show { display: block; }
-  .ingest-login-btn {
+  .sync-pin-status.is-error { color: var(--red); }
+  .sync-pin-status.is-success { color: #10B981; }
+
+  .sync-unlock-btn {
     width: 100%;
-    height: 42px;
-    border-radius: 10px;
-    font-size: 13px;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    font-family: var(--font-ui);
+    font-size: 13.5px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #111315;
+    color: #FFFFFF;
+    box-shadow: var(--accent-shadow);
+    transition: filter 0.15s, transform 0.1s, background-color 0.22s ease, color 0.22s ease;
   }
+  .sync-unlock-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .sync-unlock-btn:active:not(:disabled) { transform: scale(0.985); }
+  .sync-unlock-btn:disabled { cursor: default; opacity: 0.92; }
+  [data-theme="dark"] .sync-unlock-btn {
+    background: #d2f836;
+    color: #111315;
+  }
+  .sync-unlock-btn.is-success,
+  [data-theme="dark"] .sync-unlock-btn.is-success {
+    background: #10B981;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+  }
+  .sync-btn-spinner {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    display: inline-block;
+    animation: syncSpin 0.65s linear infinite;
+  }
+  @keyframes syncSpin { to { transform: rotate(360deg); } }
+
   .ingest-session-bar {
     display: flex;
     align-items: center;
@@ -1758,6 +2005,7 @@
     .u017-input-wrap input { width: 120px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after,
     .u017, .u017 *, .u017 *::before, .u017 *::after {
       animation-duration: .001ms !important;
       animation-iteration-count: 1 !important;
@@ -1774,10 +2022,11 @@
     <div>
       <div class="brand-title"><span>Tra cứu PC</span> <span class="brand-badge">v4.5</span></div>
     </div>
-    <button class="rail-toggle" onclick="document.body.classList.toggle('rail-collapsed')" title="Thu gọn / Mở rộng">
+    <button class="rail-toggle" onclick="toggleSidebarRail()" title="Thu gọn / Mở rộng">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 3v18"></path></svg>
     </button>
   </div>
+  <div class="nav-pill-indicator" aria-hidden="true"></div>
 
   <div class="nav-group-label">Tra cứu</div>
   <div class="nav-item active" data-view="checker" onclick="switchView('checker')">
@@ -1844,6 +2093,7 @@
   </header>
 
   <nav class="mobile-tabs">
+    <div class="tab-pill-indicator" aria-hidden="true"></div>
     <button type="button" class="mobile-tab-btn active" data-view="checker" onclick="switchView('checker')">Check khuyến mãi</button>
     <button type="button" class="mobile-tab-btn" data-view="budget" onclick="switchView('budget')">Check tầm giá</button>
     <button type="button" class="mobile-tab-btn" data-view="prebuilt" onclick="switchView('prebuilt')">Cấu hình lắp sẵn</button>
@@ -2354,40 +2604,35 @@ Kênh lẻ/Online
 
     <!-- VIEW 4: LOCAL SYNC & GITHUB EXPORT -->
     <section id="view-ingest" class="view-section">
-      <!-- ADMIN LOGIN GATE FOR SYNC & EXPORT -->
-      <div id="ingestLoginGate" class="ingest-auth-stage" style="display: flex;">
-        <form class="ingest-auth-card" onsubmit="submitIngestLogin(event)" autocomplete="on">
-          <div class="ingest-auth-avatar" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          </div>
-          <div class="ingest-auth-title">Xác thực Sync &amp; Xuất file</div>
-          <div class="ingest-auth-sub">Nhập tài khoản quản trị để truy cập dữ liệu Excel &amp; đóng gói file</div>
-
-          <div class="ingest-input-group">
-            <span class="ingest-input-ico" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"></path></svg>
-            </span>
-            <input type="text" id="ingestUser" placeholder="Username" autocomplete="username" required="" value="">
+      <!-- 9-DIGIT PIN AUTH GATE FOR SYNC & EXPORT -->
+      <div id="syncAuthGate" class="ingest-auth-stage" style="display: flex;">
+        <form class="sync-auth-card" id="syncAuthCard" onsubmit="submitSyncPin(event)" autocomplete="off">
+          <div class="sync-auth-head">
+            <div class="sync-auth-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><rect x="9" y="10" width="6" height="5" rx="1"></rect><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"></path></svg>
+            </div>
+            <div class="sync-auth-title">Nhập Mã PIN Quản trị</div>
+            <div class="sync-auth-sub">Nhập 9 chữ số bảo mật để Sync Excel &amp; Xuất HTML</div>
           </div>
 
-          <div class="ingest-input-group">
-            <span class="ingest-input-ico" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z"></path></svg>
-            </span>
-            <input type="password" id="ingestPass" placeholder="Password" autocomplete="current-password" required="" value="">
-            <button type="button" class="ingest-pass-toggle" onclick="toggleIngestPassVis()" title="Hiện / Ẩn mật khẩu" aria-label="Hiện / Ẩn mật khẩu">
-              <svg id="ingestEyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            </button>
+          <div class="sync-pin-box is-masked" id="syncPinBox">
+            <input type="text" id="syncPinInput" class="sync-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="9" autocomplete="one-time-code" placeholder="Nhập 9 số PIN..." aria-label="Mã PIN 9 chữ số" oninput="handleSyncPinInput(event)">
+            <div class="pw-dots-layer" id="syncPinDots" aria-hidden="true"></div>
+            <div class="sync-pin-actions">
+              <span class="sync-pin-count" id="syncPinCounter">0/9</span>
+              <button type="button" class="sync-eye-btn" id="syncEyeBtn" onclick="toggleSyncPinVis()" title="Hiện / Ẩn mã PIN" aria-label="Hiện / Ẩn mã PIN">
+                <svg id="syncEyeSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+              <span class="sync-check-badge" id="syncCheckBadge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+            </div>
+            <div class="sync-pin-glow" aria-hidden="true"></div>
           </div>
 
-          <div class="ingest-auth-meta">
-            <span style="font-size:11.5px;color:var(--text-muted);">Tự động khóa sau <b>5 phút</b></span>
-            <span style="font-size:11.5px;color:var(--text-dim);">Chỉ lưu trên tab này</span>
-          </div>
+          <div id="syncPinStatus" class="sync-pin-status" role="status" aria-live="polite">Tự động mở khóa khi nhập đủ 9 chữ số</div>
 
-          <div id="ingestAuthError" class="ingest-auth-error" role="alert">Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại!</div>
-
-          <button type="submit" class="btn btn-primary ingest-login-btn">LOGIN</button>
+          <button type="submit" id="syncUnlockBtn" class="sync-unlock-btn">Mở khóa Sync</button>
         </form>
       </div>
 
@@ -2395,11 +2640,10 @@ Kênh lẻ/Online
       <div id="ingestProtectedBody" style="display: none;">
         <div class="ingest-session-bar">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="badge badge-green">Đã mở khóa quản trị</span>
-            <span>Tài khoản: <code id="ingestAuthUserLabel">tuan.tnn</code></span>
-            <span class="badge badge-amber" id="ingestCountdownBadge">Tự khóa sau 05:00</span>
+            <span class="badge badge-green">Đã mở khóa Sync</span>
+            <span style="color:var(--text-muted);">Chỉ lưu trạng thái mở khóa trong phiên tab hiện tại</span>
           </div>
-          <button type="button" class="btn btn-xs btn-danger" onclick="logoutIngest()">Khóa &amp; Đăng xuất</button>
+          <button type="button" class="btn btn-xs btn-danger" onclick="lockSyncGate()">Khóa quyền Sync</button>
         </div>
 
       <!-- MOVED TOP 4 KPI CARDS HERE WHERE SYSTEM METRICS BELONG -->
@@ -2527,6 +2771,7 @@ Kênh lẻ/Online
           <button class="btn btn-green" onclick="exportUpdatedHtml()">Xuất index.html mới (GitHub Pages)</button>
           <button class="btn" onclick="exportJsonBackup()">Xuất Backup JSON</button>
           <button class="btn btn-danger" onclick="resetDefaultData()">Khôi phục dữ liệu nhúng gốc</button>
+          <button type="button" class="btn btn-danger" onclick="lockSyncGate()">Khóa quyền Sync</button>
         </div>
       </div>
 
@@ -3258,15 +3503,26 @@ function renderHistoryUI() {
 
 function setHistoryFilter(filterType, target) {
   CURRENT_HISTORY_FILTER[target] = filterType;
-  const groupSel = target === 'modal' ? '#modalHistoryFilters .preset-pill' : '#ingestHistoryFilters .preset-pill';
-  document.querySelectorAll(groupSel).forEach(b => b.classList.toggle('active', b.dataset.hfilter === filterType));
+  const containerId = target === 'modal' ? 'modalHistoryFilters' : 'ingestHistoryFilters';
+  const strip = document.getElementById(containerId);
+  const prevBtn = strip ? strip.querySelector('.preset-pill.active') : null;
+  let targetBtn = null;
+  document.querySelectorAll('#' + containerId + ' .preset-pill').forEach(b => {
+    const act = b.dataset.hfilter === filterType;
+    b.classList.toggle('active', act);
+    if (act) targetBtn = b;
+  });
+  if (strip) slidePill(strip, prevBtn, targetBtn, 'tab-pill-indicator', false);
   renderHistoryUI();
 }
 
 function openHistoryModal() {
   renderHistoryUI();
   const modal = document.getElementById('historyModal');
-  if (modal) modal.classList.add('open');
+  if (modal) {
+    modal.classList.add('open');
+    requestAnimationFrame(() => syncActiveTabIndicators(modal));
+  }
 }
 
 function closeHistoryModal() {
@@ -4851,6 +5107,7 @@ function exportUpdatedHtml() {
   // Luôn khóa mặc định mở tab Check khuyến mãi khi xuất file HTML mới
   docClone.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === 'view-checker'));
   docClone.querySelectorAll('.nav-item, .mobile-tab-btn').forEach(n => n.classList.toggle('active', n.dataset.view === 'checker'));
+  docClone.querySelectorAll('.nav-pill-indicator, .tab-pill-indicator').forEach(el => el.removeAttribute('style'));
   const vt = docClone.querySelector('#viewTitle');
   if (vt) vt.textContent = VIEW_META.checker[0];
   const vd = docClone.querySelector('#viewDesc');
@@ -4887,18 +5144,24 @@ function exportUpdatedHtml() {
   const prEl = docClone.querySelector('#prebuiltResults');
   if (prEl) prEl.innerHTML = '';
   // Luôn khóa lại cổng đăng nhập Sync & Xuất file trong bản HTML xuất ra
-  const gateClone = docClone.querySelector('#ingestLoginGate');
+  const gateClone = docClone.querySelector('#syncAuthGate');
   if (gateClone) gateClone.style.display = 'flex';
   const bodyClone = docClone.querySelector('#ingestProtectedBody');
   if (bodyClone) bodyClone.style.display = 'none';
-  const uInClone = docClone.querySelector('#ingestUser');
-  if (uInClone) uInClone.setAttribute('value', '');
-  const pInClone = docClone.querySelector('#ingestPass');
-  if (pInClone) pInClone.setAttribute('value', '');
-  const errClone = docClone.querySelector('#ingestAuthError');
-  if (errClone) errClone.classList.remove('show');
-  const cdClone = docClone.querySelector('#ingestCountdownBadge');
-  if (cdClone) cdClone.textContent = 'Tự khóa sau 05:00';
+  const cardClone = docClone.querySelector('#syncAuthCard');
+  if (cardClone) cardClone.classList.remove('is-leaving', 'is-shake');
+  const pinBoxClone = docClone.querySelector('#syncPinBox');
+  if (pinBoxClone) { pinBoxClone.classList.remove('is-error', 'is-success', 'is-dropping'); pinBoxClone.classList.add('is-masked'); }
+  const pinInClone = docClone.querySelector('#syncPinInput');
+  if (pinInClone) { pinInClone.value = ''; pinInClone.removeAttribute('value'); pinInClone.disabled = false; }
+  const dotsClone = docClone.querySelector('#syncPinDots');
+  if (dotsClone) dotsClone.innerHTML = '';
+  const cntClone = docClone.querySelector('#syncPinCounter');
+  if (cntClone) cntClone.textContent = '0/9';
+  const stClone = docClone.querySelector('#syncPinStatus');
+  if (stClone) { stClone.className = 'sync-pin-status'; stClone.textContent = 'Tự động mở khóa khi nhập đủ 9 chữ số'; }
+  const btnClone = docClone.querySelector('#syncUnlockBtn');
+  if (btnClone) { btnClone.className = 'sync-unlock-btn'; btnClone.disabled = false; btnClone.textContent = 'Mở khóa Sync'; }
 
   const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
   const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
@@ -4937,10 +5200,224 @@ const VIEW_META = {
   ingest: ['Sync Thư mục Local & Xuất file', '']
 };
 
+const _pillAnims = new WeakMap();
+const _staggerAnims = [];
+const _prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function _relRect(container, el) {
+  const c = container.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const left = r.left - c.left + container.scrollLeft;
+  const top = r.top - c.top + container.scrollTop;
+  return { top, bottom: top + r.height, left, right: left + r.width, width: r.width, height: r.height };
+}
+
+function _applyIndicatorBox(ind, box) {
+  ind.style.top = box.top + 'px';
+  ind.style.left = box.left + 'px';
+  ind.style.width = box.width + 'px';
+  ind.style.height = box.height + 'px';
+  ind.style.opacity = '1';
+}
+
+function slidePill(container, prevEl, targetEl, indicatorClass = 'tab-pill-indicator', immediate = false) {
+  if (!container) return;
+  let ind = container.querySelector(':scope > .' + indicatorClass);
+  if (!ind) {
+    ind = document.createElement('div');
+    ind.className = indicatorClass;
+    ind.setAttribute('aria-hidden', 'true');
+    container.prepend(ind);
+  }
+  const running = _pillAnims.get(ind);
+  if (running) {
+    try { running.cancel(); } catch (_) {}
+    _pillAnims.delete(ind);
+  }
+  if (!targetEl || targetEl.offsetWidth === 0 || targetEl.offsetHeight === 0) {
+    ind.style.opacity = '0';
+    return;
+  }
+  const next = _relRect(container, targetEl);
+  if (immediate || !prevEl || prevEl === targetEl || prevEl.offsetWidth === 0 || prevEl.offsetHeight === 0 || _prefersReducedMotion() || typeof ind.animate !== 'function') {
+    _applyIndicatorBox(ind, next);
+    return;
+  }
+  const prev = _relRect(container, prevEl);
+  const union = {
+    top: Math.min(prev.top, next.top),
+    left: Math.min(prev.left, next.left),
+    bottom: Math.max(prev.bottom, next.bottom),
+    right: Math.max(prev.right, next.right)
+  };
+  union.width = Math.max(0, union.right - union.left);
+  union.height = Math.max(0, union.bottom - union.top);
+
+  const kf = (b) => ({ top: b.top + 'px', left: b.left + 'px', width: b.width + 'px', height: b.height + 'px' });
+  ind.style.opacity = '1';
+
+  const phase1 = ind.animate([kf(prev), kf(union)], {
+    duration: 140,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    fill: 'forwards'
+  });
+  _pillAnims.set(ind, phase1);
+  phase1.onfinish = () => {
+    if (_pillAnims.get(ind) !== phase1) return;
+    const phase2 = ind.animate([kf(union), kf(next)], {
+      duration: 280,
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      fill: 'forwards'
+    });
+    _pillAnims.set(ind, phase2);
+    phase2.onfinish = () => {
+      if (_pillAnims.get(ind) !== phase2) return;
+      _applyIndicatorBox(ind, next);
+      try { phase2.cancel(); } catch (_) {}
+      try { phase1.cancel(); } catch (_) {}
+      _pillAnims.delete(ind);
+    };
+  };
+}
+
+function runStaggeredEntrance(rootEl, includeHeading = true) {
+  while (_staggerAnims.length) {
+    const { el, anim } = _staggerAnims.pop();
+    try { anim.cancel(); } catch (_) {}
+    if (el) {
+      el.style.transform = '';
+      el.style.opacity = '';
+    }
+  }
+  if (!rootEl || _prefersReducedMotion() || typeof HTMLElement.prototype.animate !== 'function') return;
+  const targets = [];
+  if (includeHeading) {
+    const titleEl = document.getElementById('viewTitle');
+    if (titleEl && titleEl.offsetParent !== null) targets.push(titleEl);
+  }
+  const cards = rootEl.querySelectorAll('.card, .combo-card');
+  let added = 0;
+  for (let i = 0; i < cards.length && added < 8; i++) {
+    if (cards[i].offsetParent === null) continue;
+    targets.push(cards[i]);
+    added++;
+  }
+  targets.forEach((el, idx) => {
+    const anim = el.animate(
+      [
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ],
+      {
+        duration: 260,
+        delay: idx * 35,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'both'
+      }
+    );
+    _staggerAnims.push({ el, anim });
+    anim.onfinish = () => {
+      try { anim.cancel(); } catch (_) {}
+      el.style.transform = '';
+      el.style.opacity = '';
+    };
+  });
+}
+
+function syncNavPillIndicator(immediate = true) {
+  const sidebar = document.querySelector('.sidebar');
+  if (sidebar) {
+    const activeNav = sidebar.querySelector('.nav-item.active');
+    slidePill(sidebar, activeNav, activeNav, 'nav-pill-indicator', immediate);
+  }
+  const mobileTabs = document.querySelector('.mobile-tabs');
+  if (mobileTabs) {
+    const activeMob = mobileTabs.querySelector('.mobile-tab-btn.active');
+    slidePill(mobileTabs, activeMob, activeMob, 'tab-pill-indicator', immediate);
+  }
+}
+
+function syncActiveTabIndicators(scopeRoot = document) {
+  scopeRoot.querySelectorAll('.preset-pills, .mobile-tabs').forEach(strip => {
+    const activeBtn = strip.querySelector('.preset-pill.active, .mobile-tab-btn.active');
+    slidePill(strip, activeBtn, activeBtn, 'tab-pill-indicator', true);
+    if (typeof _observeStripResize === 'function') _observeStripResize(strip, 'tab-pill-indicator', '.preset-pill.active, .mobile-tab-btn.active');
+  });
+}
+
+const _observedStrips = new WeakMap();
+const _stripResizeObs = typeof ResizeObserver === 'function'
+  ? new ResizeObserver((entries) => {
+      for (const ent of entries) {
+        const el = ent.target;
+        const meta = _observedStrips.get(el);
+        if (!meta) continue;
+        const w = el.clientWidth;
+        const h = el.clientHeight;
+        if (meta.w === w && meta.h === h) continue;
+        meta.w = w; meta.h = h;
+        const activeEl = el.querySelector(meta.activeSel);
+        slidePill(el, activeEl, activeEl, meta.indCls, true);
+      }
+    })
+  : null;
+
+function _observeStripResize(el, indCls, activeSel) {
+  if (!_stripResizeObs || !el || _observedStrips.has(el)) return;
+  _observedStrips.set(el, { indCls, activeSel, w: el.clientWidth, h: el.clientHeight });
+  _stripResizeObs.observe(el);
+}
+_observeStripResize(document.querySelector('.sidebar'), 'nav-pill-indicator', '.nav-item.active');
+_observeStripResize(document.querySelector('.mobile-tabs'), 'tab-pill-indicator', '.mobile-tab-btn.active');
+const _mainWrapEl = document.querySelector('.main');
+if (_mainWrapEl) {
+  _mainWrapEl.addEventListener('transitionend', (e) => {
+    if (e.target === _mainWrapEl && e.propertyName === 'margin-left') {
+      syncNavPillIndicator(true);
+      syncActiveTabIndicators();
+    }
+  });
+}
+
+let _railSyncRaf = 0;
+function toggleSidebarRail() {
+  document.body.classList.toggle('rail-collapsed');
+  const sidebar = document.querySelector('.sidebar');
+  syncNavPillIndicator(true);
+  if (_railSyncRaf) cancelAnimationFrame(_railSyncRaf);
+  const start = performance.now();
+  const tick = (now) => {
+    syncNavPillIndicator(true);
+    if (now - start < 260) _railSyncRaf = requestAnimationFrame(tick);
+    else _railSyncRaf = 0;
+  };
+  _railSyncRaf = requestAnimationFrame(tick);
+  if (sidebar && !sidebar._railTransitionWired) {
+    sidebar._railTransitionWired = true;
+    sidebar.addEventListener('transitionend', (e) => {
+      if (e.target === sidebar && e.propertyName === 'width') syncNavPillIndicator(true);
+    });
+  }
+}
+
+window.addEventListener('resize', () => {
+  syncNavPillIndicator(true);
+  syncActiveTabIndicators();
+});
+
 function switchView(viewId) {
+  const sidebar = document.querySelector('.sidebar');
+  const mobileTabs = document.querySelector('.mobile-tabs');
+  const prevNav = sidebar ? sidebar.querySelector('.nav-item.active') : null;
+  const prevMob = mobileTabs ? mobileTabs.querySelector('.mobile-tab-btn.active') : null;
   const target = document.getElementById('view-' + viewId) ? viewId : 'checker';
+  const targetNav = sidebar ? sidebar.querySelector(`.nav-item[data-view="${target}"]`) : null;
+  const targetMob = mobileTabs ? mobileTabs.querySelector(`.mobile-tab-btn[data-view="${target}"]`) : null;
+  const targetSection = document.getElementById('view-' + target);
+
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-  document.getElementById('view-' + target).classList.add('active');
+  if (targetSection) targetSection.classList.add('active');
   document.querySelectorAll('.nav-item, .mobile-tab-btn').forEach(n => n.classList.toggle('active', n.dataset.view === target));
   if (VIEW_META[target]) {
     const vtEl = document.getElementById('viewTitle');
@@ -4949,16 +5426,21 @@ function switchView(viewId) {
   if (target === 'budget') renderBudgetAdvisor();
   if (target === 'prebuilt') renderPrebuiltCatalog();
   if (target === 'ingest') updateIngestAuthUI();
+  if (sidebar && targetNav) slidePill(sidebar, prevNav, targetNav, 'nav-pill-indicator', false);
+  if (mobileTabs && targetMob) slidePill(mobileTabs, prevMob, targetMob, 'tab-pill-indicator', false);
+  if (targetSection) {
+    syncActiveTabIndicators(targetSection);
+    runStaggeredEntrance(targetSection, true);
+  }
 }
 
 // ============================================================================
-// 6B. SYNC & EXPORT AUTHENTICATION GATE (OFFLINE SHA-256)
+// 6B. SYNC & EXPORT 9-DIGIT PIN AUTH GATE (SHA-256 + PHYSICS PIN DROP)
 // ============================================================================
-const INGEST_AUTH_KEY = 'pm_combo_sync_auth_v1';
-const INGEST_AUTH_SALT = 'PM_COMBO_SYNC_2026';
-const INGEST_AUTH_DIGEST = '0b1638c44b7861a772287b3f14452b18568653d21b79a657bdf97caefad4de26';
+const SYNC_SESSION_KEY = 'combo_sync_unlocked';
+const SYNC_PIN_HASH = 'ea8324278f7c3e541f2d5049edea28ceb9e68277343cefe7a0c9e08275318994';
 
-function sha256Hex(ascii) {
+function _sha256FallbackHex(ascii) {
   function rightRotate(v, amt) { return (v >>> amt) | (v << (32 - amt)); }
   const maxWord = Math.pow(2, 32);
   const bytes = unescape(encodeURIComponent(ascii));
@@ -5006,160 +5488,297 @@ function sha256Hex(ascii) {
   return h.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
 }
 
-const INGEST_UNLOCK_MS = 5 * 60 * 1000; // Tự động khóa sau 5 phút
-let INGEST_SESSION_USER = '';
-let INGEST_EXPIRES_AT = 0;
-let INGEST_TIMER_ID = null;
-
-function clearIngestStorage() {
-  try {
-    sessionStorage.removeItem(INGEST_AUTH_KEY);
-    localStorage.removeItem(INGEST_AUTH_KEY); // Không bao giờ lưu vĩnh viễn trên localStorage
-  } catch (e) {}
+async function sha256Hex(str) {
+  if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return _sha256FallbackHex(str);
 }
 
-function getStoredIngestAuth() {
-  try {
-    localStorage.removeItem(INGEST_AUTH_KEY); // Xóa bản lưu cũ nếu có để luôn đảm bảo phiên 5 phút
-    const s = sessionStorage.getItem(INGEST_AUTH_KEY);
-    if (!s) return null;
-    const obj = JSON.parse(s);
-    if (obj && obj.d === INGEST_AUTH_DIGEST && obj.u && typeof obj.exp === 'number' && Date.now() < obj.exp) {
-      return obj;
+let _syncPrevPin = '';
+let _syncPinShow = false;
+let _syncPinBusy = false;
+const _syncRevealTimers = new Map();
+
+function _clearSyncRevealTimers(fromIdx = 0) {
+  for (const [idx, tid] of _syncRevealTimers.entries()) {
+    if (idx >= fromIdx) {
+      clearTimeout(tid);
+      _syncRevealTimers.delete(idx);
     }
-    sessionStorage.removeItem(INGEST_AUTH_KEY);
-  } catch (e) {}
-  return null;
-}
-
-function stopIngestCountdown() {
-  if (INGEST_TIMER_ID) {
-    clearInterval(INGEST_TIMER_ID);
-    INGEST_TIMER_ID = null;
   }
 }
 
-function lockIngestSession(expired = false) {
-  const wasUnlocked = Boolean(INGEST_SESSION_USER);
-  INGEST_SESSION_USER = '';
-  INGEST_EXPIRES_AT = 0;
-  stopIngestCountdown();
-  clearIngestStorage();
-  const pEl = document.getElementById('ingestPass');
-  if (pEl) pEl.value = '';
-  updateIngestAuthUI();
-  if (expired && wasUnlocked) {
-    showToast('Đã hết 5 phút — Tự động khóa lại tab Sync & Xuất file!');
+function _convertSlotToDot(slot, withPop = true) {
+  if (!slot) return;
+  slot.innerHTML = `<span class="pw-dot-char${withPop ? ' is-pop' : ''}"></span>`;
+}
+
+function _renderSyncPinSlots(val, prevVal) {
+  const layer = document.getElementById('syncPinDots');
+  if (!layer) return;
+  _clearSyncRevealTimers(val.length);
+  while (layer.children.length > val.length) {
+    layer.removeChild(layer.lastElementChild);
+  }
+  const rm = typeof _prefersReducedMotion === 'function' && _prefersReducedMotion();
+  for (let i = 0; i < val.length; i++) {
+    let slot = layer.children[i];
+    if (!slot) {
+      slot = document.createElement('span');
+      slot.className = 'pw-slot';
+      layer.appendChild(slot);
+      if (!rm && i >= prevVal.length) {
+        const d = document.createElement('span');
+        d.className = 'pw-digit-char';
+        d.textContent = val[i];
+        slot.appendChild(d);
+        const tid = setTimeout(() => {
+          _syncRevealTimers.delete(i);
+          if (slot.parentNode === layer && !slot.classList.contains('is-dropping') && !slot.classList.contains('is-converge')) {
+            _convertSlotToDot(slot, true);
+          }
+        }, 200);
+        _syncRevealTimers.set(i, tid);
+      } else {
+        _convertSlotToDot(slot, false);
+      }
+    } else if (!_syncRevealTimers.has(i) && !slot.querySelector('.pw-dot-char')) {
+      _convertSlotToDot(slot, false);
+    }
+  }
+}
+
+function _resetSyncPinUI(keepStatus = false) {
+  _clearSyncRevealTimers(0);
+  _syncPrevPin = '';
+  const card = document.getElementById('syncAuthCard');
+  const box = document.getElementById('syncPinBox');
+  const inp = document.getElementById('syncPinInput');
+  const dots = document.getElementById('syncPinDots');
+  const cnt = document.getElementById('syncPinCounter');
+  const st = document.getElementById('syncPinStatus');
+  const btn = document.getElementById('syncUnlockBtn');
+  if (card) card.classList.remove('is-leaving', 'is-shake');
+  if (box) {
+    box.classList.remove('is-error', 'is-success', 'is-dropping');
+    box.classList.toggle('is-masked', !_syncPinShow);
+  }
+  if (inp) { inp.value = ''; inp.disabled = false; }
+  if (dots) dots.innerHTML = '';
+  if (cnt) cnt.textContent = '0/9';
+  if (st && !keepStatus) {
+    st.className = 'sync-pin-status';
+    st.textContent = 'Tự động mở khóa khi nhập đủ 9 chữ số';
+  }
+  if (btn) {
+    btn.className = 'sync-unlock-btn';
+    btn.disabled = false;
+    btn.textContent = 'Mở khóa Sync';
   }
 }
 
 function isIngestUnlocked() {
-  if (INGEST_SESSION_USER && INGEST_EXPIRES_AT > Date.now()) return true;
-  if (INGEST_SESSION_USER && INGEST_EXPIRES_AT <= Date.now()) {
-    lockIngestSession(true);
+  try {
+    return sessionStorage.getItem(SYNC_SESSION_KEY) === '1';
+  } catch (e) {
     return false;
   }
-  const saved = getStoredIngestAuth();
-  if (saved) {
-    INGEST_SESSION_USER = saved.u;
-    INGEST_EXPIRES_AT = saved.exp;
-    startIngestCountdown();
-    return true;
-  }
-  return false;
-}
-
-function updateIngestCountdownText() {
-  const badge = document.getElementById('ingestCountdownBadge');
-  if (!INGEST_SESSION_USER || !INGEST_EXPIRES_AT) return;
-  const remMs = INGEST_EXPIRES_AT - Date.now();
-  if (remMs <= 0) {
-    lockIngestSession(true);
-    return;
-  }
-  if (badge) {
-    const totalSec = Math.ceil(remMs / 1000);
-    const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
-    const ss = String(totalSec % 60).padStart(2, '0');
-    badge.textContent = `Tự khóa sau ${mm}:${ss}`;
-  }
-}
-
-function startIngestCountdown() {
-  stopIngestCountdown();
-  updateIngestCountdownText();
-  INGEST_TIMER_ID = setInterval(updateIngestCountdownText, 1000);
 }
 
 function requireIngestAuth() {
   if (isIngestUnlocked()) return true;
-  showToast('Vui lòng đăng nhập tài khoản quản trị để sử dụng Sync & Xuất file!');
+  showToast('Vui lòng nhập Mã PIN 9 số để sử dụng Sync & Xuất file!');
   switchView('ingest');
   return false;
 }
 
 function updateIngestAuthUI() {
   const unlocked = isIngestUnlocked();
-  const gate = document.getElementById('ingestLoginGate');
+  const gate = document.getElementById('syncAuthGate');
   const body = document.getElementById('ingestProtectedBody');
-  const errEl = document.getElementById('ingestAuthError');
-  const lbl = document.getElementById('ingestAuthUserLabel');
   if (gate) gate.style.display = unlocked ? 'none' : 'flex';
   if (body) body.style.display = unlocked ? 'block' : 'none';
-  if (errEl) errEl.classList.remove('show');
-  if (lbl && INGEST_SESSION_USER) lbl.textContent = INGEST_SESSION_USER;
   if (unlocked) {
-    updateIngestCountdownText();
-  } else {
-    const uEl = document.getElementById('ingestUser');
-    if (uEl && !uEl.value) setTimeout(() => { try { uEl.focus(); } catch (e) {} }, 40);
+    _syncPinBusy = false;
+    _resetSyncPinUI(false);
+  } else if (!_syncPinBusy) {
+    _resetSyncPinUI(false);
+    const ingestActive = document.getElementById('view-ingest')?.classList.contains('active');
+    const inp = document.getElementById('syncPinInput');
+    if (ingestActive && inp) setTimeout(() => { try { inp.focus(); } catch (e) {} }, 40);
   }
 }
 
-function submitIngestLogin(e) {
+function handleSyncPinInput() {
+  const inp = document.getElementById('syncPinInput');
+  if (!inp) return;
+  if (_syncPinBusy) {
+    inp.value = _syncPrevPin;
+    return;
+  }
+  const clean = (inp.value || '').replace(/\D/g, '').slice(0, 9);
+  if (inp.value !== clean) inp.value = clean;
+  const cnt = document.getElementById('syncPinCounter');
+  if (cnt) cnt.textContent = `${clean.length}/9`;
+
+  const box = document.getElementById('syncPinBox');
+  const st = document.getElementById('syncPinStatus');
+  if (box) box.classList.remove('is-error');
+  if (st && st.classList.contains('is-error')) {
+    st.className = 'sync-pin-status';
+    st.textContent = 'Tự động mở khóa khi nhập đủ 9 chữ số';
+  }
+
+  _renderSyncPinSlots(clean, _syncPrevPin);
+  _syncPrevPin = clean;
+
+  if (clean.length === 9) {
+    submitSyncPin();
+  }
+}
+
+async function submitSyncPin(e) {
   if (e && e.preventDefault) e.preventDefault();
-  const uEl = document.getElementById('ingestUser');
-  const pEl = document.getElementById('ingestPass');
-  const errEl = document.getElementById('ingestAuthError');
-  const u = (uEl && uEl.value || '').trim();
-  const p = (pEl && pEl.value || '');
-  const digest = sha256Hex(`${u}::${p}::${INGEST_AUTH_SALT}`);
-  if (digest === INGEST_AUTH_DIGEST) {
-    INGEST_SESSION_USER = u;
-    INGEST_EXPIRES_AT = Date.now() + INGEST_UNLOCK_MS;
-    const payload = JSON.stringify({ u, d: digest, exp: INGEST_EXPIRES_AT });
-    try {
-      localStorage.removeItem(INGEST_AUTH_KEY);
-      sessionStorage.setItem(INGEST_AUTH_KEY, payload);
-    } catch (err) {}
-    if (pEl) pEl.value = '';
-    if (errEl) errEl.classList.remove('show');
-    startIngestCountdown();
-    updateIngestAuthUI();
-    showToast(`Đăng nhập thành công (${u}) — Tự khóa sau 5 phút!`);
-  } else {
-    if (errEl) {
-      errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại!';
-      errEl.classList.add('show');
+  if (_syncPinBusy || isIngestUnlocked()) return;
+
+  const card = document.getElementById('syncAuthCard');
+  const box = document.getElementById('syncPinBox');
+  const inp = document.getElementById('syncPinInput');
+  const dots = document.getElementById('syncPinDots');
+  const st = document.getElementById('syncPinStatus');
+  const btn = document.getElementById('syncUnlockBtn');
+  const val = ((inp && inp.value) || '').replace(/\D/g, '').slice(0, 9);
+  const rm = typeof _prefersReducedMotion === 'function' && _prefersReducedMotion();
+
+  const triggerWrongPin = async (msg) => {
+    _syncPinBusy = true;
+    _clearSyncRevealTimers(0);
+    if (inp) inp.disabled = true;
+    if (btn) { btn.disabled = false; btn.className = 'sync-unlock-btn'; btn.textContent = 'Mở khóa Sync'; }
+    if (st) {
+      st.className = 'sync-pin-status is-error';
+      st.textContent = msg;
     }
-    if (pEl) { pEl.value = ''; pEl.focus(); }
+    if (box) box.classList.add('is-error', 'is-dropping');
+    if (card && !rm) {
+      card.classList.remove('is-shake');
+      void card.offsetWidth;
+      card.classList.add('is-shake');
+    }
+    const slots = dots ? Array.from(dots.querySelectorAll('.pw-slot')) : [];
+    if (slots.length) {
+      slots.forEach((slot, i) => {
+        if (!slot.querySelector('.pw-dot-char')) _convertSlotToDot(slot, false);
+        slot.style.setProperty('--drop-rot', ((i % 2 === 0 ? 1 : -1) * (12 + (i % 3) * 6)) + 'deg');
+        slot.style.transitionDelay = rm ? '0ms' : (i * 22) + 'ms';
+      });
+      if (!rm) {
+        await new Promise(r => requestAnimationFrame(() => {
+          slots.forEach(slot => slot.classList.add('is-dropping'));
+          setTimeout(r, slots.length * 22 + 300);
+        }));
+      }
+    } else if (!rm) {
+      await new Promise(r => setTimeout(r, 340));
+    }
+    _syncPrevPin = '';
+    if (dots) dots.innerHTML = '';
+    if (box) box.classList.remove('is-dropping');
+    if (card) card.classList.remove('is-shake');
+    if (inp) { inp.value = ''; inp.disabled = false; }
+    const cnt = document.getElementById('syncPinCounter');
+    if (cnt) cnt.textContent = '0/9';
+    _syncPinBusy = false;
+    if (inp) try { inp.focus(); } catch (_) {}
+  };
+
+  if (val.length !== 9) {
+    await triggerWrongPin('Mã PIN không đúng. Vui lòng nhập lại.');
+    return;
+  }
+
+  _syncPinBusy = true;
+  if (inp) inp.disabled = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="sync-btn-spinner" aria-hidden="true"></span><span>Đang kiểm tra PIN...</span>';
+  }
+  if (st) {
+    st.className = 'sync-pin-status';
+    st.textContent = 'Đang xác thực mã PIN...';
+  }
+
+  const [digest] = await Promise.all([
+    sha256Hex(val),
+    new Promise(r => setTimeout(r, 350))
+  ]);
+
+  if (digest === SYNC_PIN_HASH) {
+    _clearSyncRevealTimers(0);
+    if (dots && !rm) {
+      const layerRect = dots.getBoundingClientRect();
+      const centerX = layerRect.left + layerRect.width / 2;
+      Array.from(dots.querySelectorAll('.pw-slot')).forEach(slot => {
+        if (!slot.querySelector('.pw-dot-char')) _convertSlotToDot(slot, false);
+        const sr = slot.getBoundingClientRect();
+        const deltaX = centerX - (sr.left + sr.width / 2);
+        slot.style.setProperty('--conv-x', deltaX.toFixed(1) + 'px');
+        slot.classList.add('is-converge');
+      });
+    }
+    if (box) {
+      box.classList.remove('is-error');
+      box.classList.add('is-success');
+    }
+    if (st) {
+      st.className = 'sync-pin-status is-success';
+      st.textContent = 'Mã PIN chính xác';
+    }
+    if (btn) {
+      btn.classList.add('is-success');
+      btn.textContent = 'Đã mở khóa Sync';
+    }
+    await new Promise(r => setTimeout(r, 600));
+    if (card && !rm) {
+      card.classList.add('is-leaving');
+      await new Promise(r => setTimeout(r, 260));
+    }
+    try { sessionStorage.setItem(SYNC_SESSION_KEY, '1'); } catch (err) {}
+    _syncPinBusy = false;
+    updateIngestAuthUI();
+    const protBody = document.getElementById('ingestProtectedBody');
+    if (protBody && typeof runStaggeredEntrance === 'function') runStaggeredEntrance(protBody, false);
+    showToast('Đã mở khóa quyền Sync & Xuất HTML!');
+  } else {
+    _syncPinBusy = false;
+    await triggerWrongPin('Mã PIN không đúng. Vui lòng nhập lại.');
   }
 }
 
-function toggleIngestPassVis() {
-  const pEl = document.getElementById('ingestPass');
-  if (!pEl) return;
-  pEl.type = pEl.type === 'password' ? 'text' : 'password';
+function toggleSyncPinVis() {
+  _syncPinShow = !_syncPinShow;
+  const box = document.getElementById('syncPinBox');
+  const eyeSvg = document.getElementById('syncEyeSvg');
+  if (box) box.classList.toggle('is-masked', !_syncPinShow);
+  if (eyeSvg) {
+    eyeSvg.innerHTML = _syncPinShow
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+  }
+  const inp = document.getElementById('syncPinInput');
+  if (inp) try { inp.focus(); } catch (_) {}
 }
 
-function logoutIngest() {
-  lockIngestSession(false);
-  showToast('Đã khóa tab Sync & Xuất file!');
+function lockSyncGate() {
+  try { sessionStorage.removeItem(SYNC_SESSION_KEY); } catch (e) {}
+  _syncPinBusy = false;
+  _syncPinShow = false;
+  updateIngestAuthUI();
+  showToast('Đã khóa quyền Sync & Xuất file!');
 }
-
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && INGEST_SESSION_USER) updateIngestCountdownText();
-});
+function logoutIngest() { lockSyncGate(); }
 
 function applyTheme(theme, animate = false) {
   const html = document.documentElement;
@@ -6227,6 +6846,8 @@ function populateBranchDropdowns() {
 }
 
 function setBudgetPreset(btn) {
+  const strip = document.getElementById('budPresets');
+  const prevPill = strip ? strip.querySelector('.preset-pill.active') : null;
   BUDGET_EXACT_MILLION = null;
   const exInput = document.getElementById('budExactPrice');
   if (exInput) exInput.value = '';
@@ -6234,6 +6855,7 @@ function setBudgetPreset(btn) {
   if (slRoot) slRoot.classList.remove('is-active');
   document.querySelectorAll('#budPresets .preset-pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  if (strip) slidePill(strip, prevPill, btn, 'tab-pill-indicator', false);
   document.getElementById('budMin').value = btn.dataset.min;
   document.getElementById('budMax').value = btn.dataset.max;
   renderBudgetAdvisor();
@@ -6291,7 +6913,10 @@ function onExactBudgetInput(rawVal) {
     return;
   }
   BUDGET_EXACT_MILLION = parsed;
+  const budStrip = document.getElementById('budPresets');
+  const prevBud = budStrip ? budStrip.querySelector('.preset-pill.active') : null;
   document.querySelectorAll('#budPresets .preset-pill').forEach(b => b.classList.remove('active'));
+  if (budStrip) slidePill(budStrip, prevBud, null, 'tab-pill-indicator', false);
   if (slRoot) slRoot.classList.add('is-active');
   if (_budSliderSetVal) _budSliderSetVal(parsed, false);
   renderBudgetAdvisor();
@@ -6339,7 +6964,10 @@ function initBudgetTiltingSlider() {
   function applyFromSlider() {
     BUDGET_EXACT_MILLION = v;
     root.classList.add('is-active');
+    const budStrip = document.getElementById('budPresets');
+    const prevBud = budStrip ? budStrip.querySelector('.preset-pill.active') : null;
     document.querySelectorAll('#budPresets .preset-pill').forEach(b => b.classList.remove('active'));
+    if (budStrip) slidePill(budStrip, prevBud, null, 'tab-pill-indicator', false);
     const exInput = document.getElementById('budExactPrice');
     if (exInput) exInput.value = formatMillionShort(v);
     renderBudgetAdvisor();
@@ -6406,18 +7034,27 @@ function initBudgetTiltingSlider() {
 }
 
 function syncBudgetPresetHighlight() {
+  const strip = document.getElementById('budPresets');
+  const prevPill = strip ? strip.querySelector('.preset-pill.active') : null;
   const minV = document.getElementById('budMin').value.trim();
   const maxV = document.getElementById('budMax').value.trim();
+  let matchBtn = null;
   document.querySelectorAll('#budPresets .preset-pill').forEach(b => {
-    b.classList.toggle('active', b.dataset.min === minV && b.dataset.max === maxV);
+    const isMatch = b.dataset.min === minV && b.dataset.max === maxV;
+    b.classList.toggle('active', isMatch);
+    if (isMatch) matchBtn = b;
   });
+  if (strip) slidePill(strip, prevPill, matchBtn, 'tab-pill-indicator', false);
 }
 
 let CURRENT_BUDGET_NEED = 'all';
 
 function setBudgetNeed(btn) {
+  const strip = document.getElementById('budNeedPills');
+  const prevPill = strip ? strip.querySelector('.preset-pill.active') : null;
   document.querySelectorAll('#budNeedPills .preset-pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  if (strip) slidePill(strip, prevPill, btn, 'tab-pill-indicator', false);
   CURRENT_BUDGET_NEED = btn.dataset.need || 'all';
   renderBudgetAdvisor();
 }
@@ -6999,8 +7636,11 @@ function buildPartsCopyText(bom, mode = 'lines') {
 }
 
 function setPrebuiltLinePreset(btn) {
+  const strip = document.getElementById('prebuiltLinePresets');
+  const prevPill = strip ? strip.querySelector('.preset-pill.active') : null;
   document.querySelectorAll('#prebuiltLinePresets .preset-pill').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
+  if (strip) slidePill(strip, prevPill, btn, 'tab-pill-indicator', false);
   CURRENT_PREBUILT_LINE = btn.dataset.line || 'ALL';
   renderPrebuiltCatalog();
 }
@@ -7223,6 +7863,10 @@ bootApp().then(() => {
   switchView('checker');
   renderBudgetAdvisor();
   renderPrebuiltCatalog();
+  requestAnimationFrame(() => {
+    syncNavPillIndicator(true);
+    syncActiveTabIndicators();
+  });
 });
 </script>
 
