@@ -1311,6 +1311,10 @@
     max-width: 280px;
   }
 
+  .sync-pin-stage {
+    position: relative;
+    margin-bottom: 4px;
+  }
   .sync-pin-box {
     position: relative;
     height: 48px;
@@ -1322,31 +1326,90 @@
     overflow: hidden;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
+  .sync-pin-box.is-dropping {
+    overflow: visible;
+    border-color: rgba(239, 68, 68, 0.55);
+    box-shadow: 0 0 0 3px var(--red-soft);
+  }
   .sync-pin-box:focus-within {
     border-color: var(--border-glow);
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
   .sync-pin-box.is-error {
-    border-color: var(--red);
+    border-color: #ef4444;
     box-shadow: 0 0 0 3px var(--red-soft);
   }
   .sync-pin-box.is-success {
     border-color: #10B981;
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.20), 0 8px 24px -6px rgba(16, 185, 129, 0.48);
   }
-  .sync-pin-glow {
+  .sync-pin-floor {
     position: absolute;
-    left: 8%;
-    right: 8%;
+    left: 2px;
+    right: 2px;
     bottom: -1px;
-    height: 12px;
+    height: 2.5px;
+    border-radius: 99px;
+    background: #ef4444;
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.55);
+    transform-origin: 3% 50%;
+    transform: rotate(0deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+  }
+  .sync-pin-box.is-dropping .sync-pin-floor {
+    opacity: 1;
+    transform: rotate(5deg);
+  }
+  .sync-trash-bin {
+    position: absolute;
+    right: 4px;
+    bottom: -30px;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--red-soft);
+    border: 1px solid rgba(239, 68, 68, 0.42);
+    color: #ef4444;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(ellipse at bottom center, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.22) 55%, transparent 80%);
+    transform: translateY(8px) scale(0.72);
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 6;
+  }
+  .sync-pin-stage.is-trash-open .sync-trash-bin {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .sync-pin-stage.is-trash-catch .sync-trash-bin {
+    transform: translateY(2px) scale(1.16);
+  }
+  .sync-trash-bin .trash-lid {
+    transform-origin: 5px 6px;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sync-pin-stage.is-trash-open .sync-trash-bin .trash-lid {
+    transform: rotate(-36deg) translateY(-1.5px);
+  }
+  .sync-pin-glow {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -2px;
+    height: 24px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse at bottom center, rgba(16, 185, 129, 0.65) 0%, rgba(16, 185, 129, 0.20) 55%, transparent 80%);
     transition: opacity 0.25s ease;
     z-index: 1;
   }
-  .sync-pin-box.is-success .sync-pin-glow {
+  .sync-pin-box.is-success .sync-pin-glow,
+  .sync-pin-box.is-cluster .sync-pin-glow {
     opacity: 1;
   }
 
@@ -1407,7 +1470,11 @@
     z-index: 2;
     overflow: hidden;
   }
-  .sync-pin-box:not(.is-masked):not(.is-dropping):not(.is-success) .pw-dots-layer {
+  .sync-pin-box.is-dropping .pw-dots-layer {
+    overflow: visible;
+    inset: 0 14px 0 14px;
+  }
+  .sync-pin-box:not(.is-masked):not(.is-dropping):not(.is-success):not(.is-cluster) .pw-dots-layer {
     opacity: 0;
   }
   .pw-slot {
@@ -1417,7 +1484,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    will-change: transform, opacity;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
   }
   .pw-digit-char {
     font-family: var(--mono);
@@ -1437,6 +1505,11 @@
     border-radius: 50%;
     background: var(--text-main);
     display: inline-block;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sync-pin-box.is-cluster .pw-dot-char {
+    background: #10B981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
   }
   .pw-dot-char.is-pop {
     animation: dotPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1446,15 +1519,15 @@
     60% { transform: scale(1.2); opacity: 1; }
     100% { transform: scale(1); opacity: 1; }
   }
-  .pw-slot.is-dropping {
-    transform: translateY(20px) rotate(var(--drop-rot, 16deg));
-    opacity: 0;
-    transition: transform 0.28s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.24s ease;
+  .pw-slot.is-cluster-mid {
+    transform: translateX(var(--conv-x, 0px)) scale(0.92);
+    opacity: 1;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
   }
   .pw-slot.is-converge {
-    transform: translateX(var(--conv-x, 0px)) scale(0.4);
+    transform: translateX(var(--conv-x, 0px)) scale(0.2);
     opacity: 0;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
   }
 
   .sync-pin-actions {
@@ -1477,7 +1550,8 @@
     border-radius: 6px;
     background: var(--bg-card-alt);
   }
-  .sync-pin-box.is-success .sync-pin-count { display: none; }
+  .sync-pin-box.is-success .sync-pin-count,
+  .sync-pin-box.is-cluster .sync-pin-count { display: none; }
   .sync-eye-btn {
     width: 28px;
     height: 28px;
@@ -1495,27 +1569,36 @@
     color: var(--text-main);
     background: var(--bg-card-alt);
   }
-  .sync-pin-box.is-success .sync-eye-btn { display: none; }
+  .sync-pin-box.is-success .sync-eye-btn,
+  .sync-pin-box.is-cluster .sync-eye-btn { display: none; }
 
   .sync-check-badge {
-    width: 24px;
-    height: 24px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: #10B981;
     color: #FFFFFF;
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.58), 0 4px 12px rgba(16, 185, 129, 0.45);
   }
   .sync-pin-box.is-success .sync-check-badge {
-    display: inline-flex;
-    animation: checkMorphPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    animation: checkMorphPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes checkMorphPop {
-    0% { transform: scale(0); opacity: 0; }
-    65% { transform: scale(1.15); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    65% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
   }
 
   .sync-pin-status {
@@ -2612,25 +2695,35 @@ Kênh lẻ/Online
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><rect x="9" y="10" width="6" height="5" rx="1"></rect><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"></path></svg>
             </div>
             <div class="sync-auth-title">Nhập Mã PIN Quản trị</div>
-            <div class="sync-auth-sub">Nhập 9 chữ số bảo mật để Sync Excel &amp; Xuất HTML</div>
           </div>
 
-          <div class="sync-pin-box is-masked" id="syncPinBox">
-            <input type="text" id="syncPinInput" class="sync-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="9" autocomplete="one-time-code" placeholder="Nhập 9 số PIN..." aria-label="Mã PIN 9 chữ số" oninput="handleSyncPinInput(event)">
-            <div class="pw-dots-layer" id="syncPinDots" aria-hidden="true"></div>
-            <div class="sync-pin-actions">
-              <span class="sync-pin-count" id="syncPinCounter">0/9</span>
-              <button type="button" class="sync-eye-btn" id="syncEyeBtn" onclick="toggleSyncPinVis()" title="Hiện / Ẩn mã PIN" aria-label="Hiện / Ẩn mã PIN">
-                <svg id="syncEyeSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              </button>
+          <div class="sync-pin-stage" id="syncPinStage">
+            <div class="sync-pin-box is-masked" id="syncPinBox">
+              <input type="text" id="syncPinInput" class="sync-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="9" autocomplete="one-time-code" aria-label="Mã PIN 9 chữ số" oninput="handleSyncPinInput(event)">
+              <div class="pw-dots-layer" id="syncPinDots" aria-hidden="true"></div>
               <span class="sync-check-badge" id="syncCheckBadge" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </span>
+              <div class="sync-pin-actions">
+                <span class="sync-pin-count" id="syncPinCounter">0/9</span>
+                <button type="button" class="sync-eye-btn" id="syncEyeBtn" onclick="toggleSyncPinVis()" title="Hiện / Ẩn mã PIN" aria-label="Hiện / Ẩn mã PIN">
+                  <svg id="syncEyeSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
+              <div class="sync-pin-floor" aria-hidden="true"></div>
+              <div class="sync-pin-glow" aria-hidden="true"></div>
             </div>
-            <div class="sync-pin-glow" aria-hidden="true"></div>
+            <div class="sync-trash-bin" id="syncTrashBin" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <g class="trash-lid"><path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path></g>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <line x1="10" y1="11" x2="10" y2="17"></line>
+                <line x1="14" y1="11" x2="14" y2="17"></line>
+              </svg>
+            </div>
           </div>
 
-          <div id="syncPinStatus" class="sync-pin-status" role="status" aria-live="polite">Tự động mở khóa khi nhập đủ 9 chữ số</div>
+          <div id="syncPinStatus" class="sync-pin-status" role="status" aria-live="polite"></div>
 
           <button type="submit" id="syncUnlockBtn" class="sync-unlock-btn">Mở khóa Sync</button>
         </form>
@@ -5151,7 +5244,9 @@ function exportUpdatedHtml() {
   const cardClone = docClone.querySelector('#syncAuthCard');
   if (cardClone) cardClone.classList.remove('is-leaving', 'is-shake');
   const pinBoxClone = docClone.querySelector('#syncPinBox');
-  if (pinBoxClone) { pinBoxClone.classList.remove('is-error', 'is-success', 'is-dropping'); pinBoxClone.classList.add('is-masked'); }
+  if (pinBoxClone) { pinBoxClone.classList.remove('is-error', 'is-success', 'is-cluster', 'is-dropping'); pinBoxClone.classList.add('is-masked'); }
+  const pinStageClone = docClone.querySelector('#syncPinStage');
+  if (pinStageClone) pinStageClone.classList.remove('is-trash-open', 'is-trash-catch');
   const pinInClone = docClone.querySelector('#syncPinInput');
   if (pinInClone) { pinInClone.value = ''; pinInClone.removeAttribute('value'); pinInClone.disabled = false; }
   const dotsClone = docClone.querySelector('#syncPinDots');
@@ -5159,7 +5254,7 @@ function exportUpdatedHtml() {
   const cntClone = docClone.querySelector('#syncPinCounter');
   if (cntClone) cntClone.textContent = '0/9';
   const stClone = docClone.querySelector('#syncPinStatus');
-  if (stClone) { stClone.className = 'sync-pin-status'; stClone.textContent = 'Tự động mở khóa khi nhập đủ 9 chữ số'; }
+  if (stClone) { stClone.className = 'sync-pin-status'; stClone.textContent = ''; }
   const btnClone = docClone.querySelector('#syncUnlockBtn');
   if (btnClone) { btnClone.className = 'sync-unlock-btn'; btnClone.disabled = false; btnClone.textContent = 'Mở khóa Sync'; }
 
@@ -5554,6 +5649,7 @@ function _resetSyncPinUI(keepStatus = false) {
   _clearSyncRevealTimers(0);
   _syncPrevPin = '';
   const card = document.getElementById('syncAuthCard');
+  const stage = document.getElementById('syncPinStage');
   const box = document.getElementById('syncPinBox');
   const inp = document.getElementById('syncPinInput');
   const dots = document.getElementById('syncPinDots');
@@ -5561,8 +5657,9 @@ function _resetSyncPinUI(keepStatus = false) {
   const st = document.getElementById('syncPinStatus');
   const btn = document.getElementById('syncUnlockBtn');
   if (card) card.classList.remove('is-leaving', 'is-shake');
+  if (stage) stage.classList.remove('is-trash-open', 'is-trash-catch');
   if (box) {
-    box.classList.remove('is-error', 'is-success', 'is-dropping');
+    box.classList.remove('is-error', 'is-success', 'is-cluster', 'is-dropping');
     box.classList.toggle('is-masked', !_syncPinShow);
   }
   if (inp) { inp.value = ''; inp.disabled = false; }
@@ -5570,7 +5667,7 @@ function _resetSyncPinUI(keepStatus = false) {
   if (cnt) cnt.textContent = '0/9';
   if (st && !keepStatus) {
     st.className = 'sync-pin-status';
-    st.textContent = 'Tự động mở khóa khi nhập đủ 9 chữ số';
+    st.textContent = '';
   }
   if (btn) {
     btn.className = 'sync-unlock-btn';
@@ -5628,7 +5725,7 @@ function handleSyncPinInput() {
   if (box) box.classList.remove('is-error');
   if (st && st.classList.contains('is-error')) {
     st.className = 'sync-pin-status';
-    st.textContent = 'Tự động mở khóa khi nhập đủ 9 chữ số';
+    st.textContent = '';
   }
 
   _renderSyncPinSlots(clean, _syncPrevPin);
@@ -5655,6 +5752,8 @@ async function submitSyncPin(e) {
   const triggerWrongPin = async (msg) => {
     _syncPinBusy = true;
     _clearSyncRevealTimers(0);
+    const stage = document.getElementById('syncPinStage');
+    const trash = document.getElementById('syncTrashBin');
     if (inp) inp.disabled = true;
     if (btn) { btn.disabled = false; btn.className = 'sync-unlock-btn'; btn.textContent = 'Mở khóa Sync'; }
     if (st) {
@@ -5662,29 +5761,58 @@ async function submitSyncPin(e) {
       st.textContent = msg;
     }
     if (box) box.classList.add('is-error', 'is-dropping');
+    if (stage) stage.classList.add('is-trash-open');
     if (card && !rm) {
       card.classList.remove('is-shake');
       void card.offsetWidth;
       card.classList.add('is-shake');
     }
     const slots = dots ? Array.from(dots.querySelectorAll('.pw-slot')) : [];
-    if (slots.length) {
-      slots.forEach((slot, i) => {
-        if (!slot.querySelector('.pw-dot-char')) _convertSlotToDot(slot, false);
-        slot.style.setProperty('--drop-rot', ((i % 2 === 0 ? 1 : -1) * (12 + (i % 3) * 6)) + 'deg');
-        slot.style.transitionDelay = rm ? '0ms' : (i * 22) + 'ms';
+    if (slots.length && !rm && typeof HTMLElement.prototype.animate === 'function') {
+      slots.forEach(slot => { if (!slot.querySelector('.pw-dot-char')) _convertSlotToDot(slot, false); });
+      await new Promise(r => setTimeout(r, 90));
+      const boxRect = box ? box.getBoundingClientRect() : null;
+      const trashRect = trash ? trash.getBoundingClientRect() : null;
+      const targetX = trashRect ? (trashRect.left + trashRect.width / 2) : (boxRect ? boxRect.right - 16 : 260);
+      const targetY = trashRect ? (trashRect.top + 8) : (boxRect ? boxRect.bottom + 14 : 60);
+
+      const anims = slots.map((slot, idx) => {
+        const sr = slot.getBoundingClientRect();
+        const sx = sr.left + sr.width / 2;
+        const sy = sr.top + sr.height / 2;
+        const dx = targetX - sx;
+        const dy = targetY - sy;
+        const midX = dx * 0.62;
+        const midY = Math.max(8, (boxRect ? (boxRect.bottom - sy) : 14) + (dx * 0.065));
+        const revOrder = slots.length - 1 - idx;
+        return slot.animate(
+          [
+            { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+            { transform: `translate(${midX.toFixed(1)}px, ${midY.toFixed(1)}px) scale(0.95)`, opacity: 1, offset: 0.55 },
+            { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(0.45)`, opacity: 0 }
+          ],
+          {
+            duration: 380,
+            delay: revOrder * 28,
+            easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)',
+            fill: 'forwards'
+          }
+        );
       });
-      if (!rm) {
-        await new Promise(r => requestAnimationFrame(() => {
-          slots.forEach(slot => slot.classList.add('is-dropping'));
-          setTimeout(r, slots.length * 22 + 300);
-        }));
-      }
+      setTimeout(() => {
+        if (stage) {
+          stage.classList.add('is-trash-catch');
+          setTimeout(() => stage.classList.remove('is-trash-catch'), 180);
+        }
+      }, 280);
+      await Promise.all(anims.map(a => a.finished.catch(() => {})));
+      await new Promise(r => setTimeout(r, 120));
     } else if (!rm) {
-      await new Promise(r => setTimeout(r, 340));
+      await new Promise(r => setTimeout(r, 380));
     }
     _syncPrevPin = '';
     if (dots) dots.innerHTML = '';
+    if (stage) stage.classList.remove('is-trash-open', 'is-trash-catch');
     if (box) box.classList.remove('is-dropping');
     if (card) card.classList.remove('is-shake');
     if (inp) { inp.value = ''; inp.disabled = false; }
@@ -5717,19 +5845,34 @@ async function submitSyncPin(e) {
 
   if (digest === SYNC_PIN_HASH) {
     _clearSyncRevealTimers(0);
+    if (box) {
+      box.classList.remove('is-error');
+      box.classList.add('is-cluster');
+    }
     if (dots && !rm) {
-      const layerRect = dots.getBoundingClientRect();
-      const centerX = layerRect.left + layerRect.width / 2;
-      Array.from(dots.querySelectorAll('.pw-slot')).forEach(slot => {
+      const boxRect = box ? box.getBoundingClientRect() : dots.getBoundingClientRect();
+      const centerX = boxRect.left + boxRect.width / 2;
+      const slots = Array.from(dots.querySelectorAll('.pw-slot'));
+      slots.forEach((slot, i) => {
         if (!slot.querySelector('.pw-dot-char')) _convertSlotToDot(slot, false);
         const sr = slot.getBoundingClientRect();
-        const deltaX = centerX - (sr.left + sr.width / 2);
+        const spread = (i - (slots.length - 1) / 2) * 4.5;
+        const deltaX = (centerX + spread) - (sr.left + sr.width / 2);
         slot.style.setProperty('--conv-x', deltaX.toFixed(1) + 'px');
+        slot.classList.add('is-cluster-mid');
+      });
+      await new Promise(r => setTimeout(r, 220));
+      slots.forEach(slot => {
+        const sr = slot.getBoundingClientRect();
+        const curConv = parseFloat(slot.style.getPropertyValue('--conv-x')) || 0;
+        const zeroSpread = centerX - (sr.left + sr.width / 2) + curConv;
+        slot.style.setProperty('--conv-x', zeroSpread.toFixed(1) + 'px');
+        slot.classList.remove('is-cluster-mid');
         slot.classList.add('is-converge');
       });
     }
     if (box) {
-      box.classList.remove('is-error');
+      box.classList.remove('is-cluster');
       box.classList.add('is-success');
     }
     if (st) {
