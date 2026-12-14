@@ -5757,8 +5757,8 @@ async function submitSyncPin(e) {
     if (inp) inp.disabled = true;
     if (btn) { btn.disabled = false; btn.className = 'sync-unlock-btn'; btn.textContent = 'Mở khóa Sync'; }
     if (st) {
-      st.className = 'sync-pin-status is-error';
-      st.textContent = msg;
+      st.className = 'sync-pin-status';
+      st.textContent = '';
     }
     if (box) box.classList.add('is-error', 'is-dropping');
     if (stage) stage.classList.add('is-trash-open');
@@ -5815,6 +5815,11 @@ async function submitSyncPin(e) {
     if (stage) stage.classList.remove('is-trash-open', 'is-trash-catch');
     if (box) box.classList.remove('is-dropping');
     if (card) card.classList.remove('is-shake');
+    if (!rm) await new Promise(r => setTimeout(r, 170));
+    if (st) {
+      st.className = 'sync-pin-status is-error';
+      st.textContent = msg;
+    }
     if (inp) { inp.value = ''; inp.disabled = false; }
     const cnt = document.getElementById('syncPinCounter');
     if (cnt) cnt.textContent = '0/9';
