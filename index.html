@@ -4270,7 +4270,7 @@ function evaluateComboMatch(build, combo) {
   if (diffs.length === 0) {
     return { tier: 'exact', badgeText: 'KHỚP THÔNG SỐ CHUẨN 100%', badgeClass: 'badge-green', note: `${specSummary} — Linh kiện đổi hãng tương đương cùng thông số hợp lệ${notes.length ? ' (' + notes.join(', ') + ')' : ''}`, score: score + 30 };
   }
-  return { tier: 'upgrade', badgeText: 'NÂNG CẤP TỪ COMBO (KHÁCH ≥ CHUẨN)', badgeClass: 'badge-blue', note: `${diffs.join(' • ')} | ${specSummary}${notes.length ? ' (' + notes.join(', ') + ')' : ''}`, score, diffCount: upDims.size + (ssdUp ? 0.5 : 0) };
+  return { tier: 'upgrade', badgeText: 'NÂNG CẤP TỪ COMBO (KHÁCH ≥ CHUẨN)', badgeClass: 'badge-blue', note: `${diffs.join(' • ')} | ${specSummary}${notes.length ? ' (' + notes.join(', ') + ')' : ''}`, score, diffCount: upDims.size + (ssdUp ? 0.5 : 0), ramGbMatch: build.ramGB > 0 && combo.ram_gb > 0 && build.ramGB === combo.ram_gb };
 }
 
 // Nút "Kiểm tra & Gợi ý Mã" và 2 ô tick gọi runAnalysis()
@@ -4372,6 +4372,8 @@ function renderAnalysis() {
     if (a.evalRes.tier === 'upgrade') {
       const ta = (parseCpuRank(a.combo.cpu) || {}).tier || 0, tb = (parseCpuRank(b.combo.cpu) || {}).tier || 0;
       if (ta !== tb) return tb - ta;
+      const ra = a.evalRes.ramGbMatch ? 1 : 0, rb = b.evalRes.ramGbMatch ? 1 : 0;
+      if (ra !== rb) return rb - ra;
     }
     if (b.maxTotalDiscount !== a.maxTotalDiscount) return b.maxTotalDiscount - a.maxTotalDiscount;
     return b.evalRes.score - a.evalRes.score;
